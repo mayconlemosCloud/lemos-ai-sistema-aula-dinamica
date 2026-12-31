@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protótipo: aprender e praticar</title>
+<style>
+/* Cor tem significado: coral = vira a direção; verde = segue e conclui. Sempre junto de texto ou desenho. */
+:root{color-scheme:light;--fundo:#eef2fb;--papel:#fff;--tinta:#1a1f45;--suave:#535a80;--linha:#cfd6ea;--azul:#3142c9;--azul2:#222f9c;--vira:#ff7a59;--vira2:#ffe4dc;--segue:#0a7a68;--segue2:#d5f1eb;--sol:#ffd04a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--fundo);color:var(--tinta);font:18px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+h1,h2{line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}h1{font-size:29px}h2{font-size:23px}
+p{margin:0}.suave{color:var(--suave);font-size:16px}
+/* barra do protótipo, fora do sistema */
+.proto{background:var(--tinta);color:#fff;display:flex;gap:6px;align-items:center;padding:4px 12px;font-size:14px}
+.proto span{flex:1}.proto button{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;padding:0 8px}
+#app{flex:1;width:100%;max-width:600px;margin:0 auto;padding:20px 18px 0;display:flex;flex-direction:column}
+.miolo{flex:1;display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
+.pe{position:sticky;bottom:0;background:var(--fundo);margin:0 -18px;padding:12px 18px 18px}
+.bt{display:block;width:100%;min-height:58px;border-radius:16px;border:0;background:var(--azul);color:#fff;font-weight:700;font-size:19px;padding:10px 18px;box-shadow:0 4px 0 var(--azul2)}
+.bt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--azul2)}
+.bt:disabled{background:#d5daea;color:#5b6282;box-shadow:none;cursor:default}
+.txt{background:none;border:0;text-decoration:underline;color:var(--tinta);min-height:46px;padding:4px 6px;font-size:16px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.cab button{border:0;background:none;min-width:46px;min-height:46px;font-size:26px;line-height:1;margin-left:-10px}
+.barra{flex:1;height:14px;border-radius:9px;background:var(--linha);overflow:hidden}.barra i{display:block;height:100%;border-radius:9px;background:var(--sol);transition:width .35s}
+/* opções */
+.ops{display:grid;gap:12px}.ops.chips{display:flex;flex-wrap:wrap}
+.op{min-height:58px;border-radius:16px;border:2px solid var(--linha);background:var(--papel);padding:10px 18px;text-align:left;font-weight:600;font-size:19px;box-shadow:0 3px 0 var(--linha)}
+.op[aria-pressed=true]{border-color:var(--azul);background:#e3e8ff;box-shadow:0 3px 0 var(--azul)}
+.op.sim{border-color:var(--segue);background:var(--segue2);box-shadow:none}.op.nao{border-color:#b83a1b;background:var(--vira2);box-shadow:none}
+.op.sim::after,.frase .sim::after{content:" ✓"}.op.nao::after,.frase .nao::after{content:" ✗"}
+.op:disabled{color:var(--tinta);cursor:default}
+.op small{display:block;font-weight:600;font-size:14px}
+.frase{font-size:25px;line-height:1.7;font-weight:600}
+.frase button{border:0;border-bottom:3px solid var(--linha);background:none;font-weight:inherit;padding:2px 3px;min-height:46px}
+.frase button[aria-pressed=true]{background:#e3e8ff;border-color:var(--azul);border-radius:8px 8px 0 0}
+.frase button.sim{background:var(--segue2);border-color:var(--segue)}.frase button.nao{background:var(--vira2);border-color:#b83a1b}
+.vaga{display:inline-block;min-width:110px;border-bottom:3px dashed var(--suave);text-align:center;line-height:1.2}
+.rot{font-size:30px}@media(min-width:560px){.rot{font-size:22px}}
+mark{white-space:nowrap;border-radius:6px;padding:0 5px;color:inherit}.mv{background:var(--vira)}.mq{background:var(--sol)}.ms{background:#8fe0d0}
+/* o desenho que explica: a linha segue ou vira */
+.pista{background:var(--papel);border-radius:22px;padding:14px;border:1px solid var(--linha)}
+.pista svg{display:block;width:100%;height:auto}
+.anda{stroke-dasharray:600;stroke-dashoffset:600;animation:anda 1.3s .15s ease-out forwards}
+@keyframes anda{to{stroke-dashoffset:0}}
+.salta{animation:salta .4s}@keyframes salta{40%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.anda{animation:none;stroke-dashoffset:0}.salta{animation:none}.barra i{transition:none}}
+.monta{min-height:74px;border-bottom:3px dashed var(--linha);padding-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+/* resposta */
+.resp{border-radius:18px;padding:16px 18px;margin-bottom:12px}.resp b{display:block;font-size:20px;margin-bottom:4px}
+.resp.sim{background:var(--segue2)}.resp.nao{background:var(--vira2)}
+.selo{display:inline-block;align-self:flex-start;background:var(--sol);border-radius:8px;padding:4px 12px;font-weight:700;font-size:16px}
+.trecho{background:var(--papel);border-left:6px solid var(--sol);border-radius:0 14px 14px 0;padding:14px 16px}
+.item{font-size:20px;font-weight:600;line-height:1.5}
+details summary{cursor:pointer;min-height:46px;display:flex;align-items:center;text-decoration:underline;font-size:16px}
+details .todo{white-space:pre-line;font-size:16px;background:var(--papel);border-radius:14px;padding:14px;max-height:50vh;overflow:auto}
+a{color:var(--azul)}
+.quadro{background:var(--papel);border-radius:22px;border:1px solid var(--linha);padding:20px;display:grid;gap:14px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista li>*{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:var(--papel);border:2px solid var(--linha);border-radius:16px;padding:12px 16px;min-height:66px}
+.lista li>button{border-color:var(--azul)}.lista .fora{background:none;border-style:dashed;color:var(--suave)}
+.lista b{display:block}.lista small{font-size:15px}.bola{width:34px;height:34px;border-radius:50%;background:var(--sol);display:grid;place-items:center;font-weight:700;flex:none}.fora .bola{background:var(--linha)}
+.osso{height:22px;border-radius:8px;background:var(--linha)}
+.toques #app button:not(:disabled),.toques #app summary,.toques #app a{outline:3px dashed #d100a5;outline-offset:2px}
+/* mapa do fluxo */
+#fluxo{max-width:1180px;width:100%;margin:0 auto;padding:24px 18px 60px}
+.colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0 30px;padding:0;list-style:none;counter-reset:n}
+.colunas button{width:100%;height:100%;text-align:left;background:var(--papel);border:2px solid var(--linha);border-radius:16px;padding:14px}
+.colunas b{display:block;font-size:18px}.colunas small{font-size:15px;color:var(--suave);display:block;margin-top:4px}
+/* escada: onde você está no caminho */
+.escada{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-items:end;list-style:none;margin:0;padding:0}
+.escada li{background:var(--linha);border-radius:10px 10px 0 0;padding:8px 2px;text-align:center;font-size:14px;font-weight:600;line-height:1.25;border-bottom:4px solid var(--suave)}
+.escada li b{display:block;font-size:19px}.escada{padding-top:14px}.escada li{position:relative}.escada .aqui{background:var(--sol);border-color:var(--tinta)}.escada .aqui::before{content:"Você ▾";position:absolute;left:0;right:0;top:-26px;font-size:15px}
+.blocos{display:flex;flex-wrap:wrap;gap:8px;background:var(--papel);border:1px solid var(--linha);border-radius:22px;padding:18px 14px}
+.blocos span{font-size:21px;font-weight:700;text-align:center}.blocos i{display:block;border-radius:10px;padding:6px 10px;font-style:normal;background:var(--fundo)}
+.blocos small{display:block;font-size:14px;font-weight:600;color:var(--suave);margin-top:3px}.blocos .nome i{background:var(--sol)}.blocos .como i{background:#8fe0d0}
+.mn{background:var(--sol)}.mc{background:#8fe0d0}
+dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0}
+.nivel{font-size:19px;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:599px){.cab{margin-bottom:10px}.miolo{gap:14px;padding-bottom:14px}.quadro{padding:14px 16px}dl{gap:12px}.trecho{font-size:16.5px;line-height:1.42;padding:11px 14px}.item{font-size:18px;line-height:1.4}.par .op{padding:8px 6px;font-size:18px}}
+@media(min-width:900px){#app{padding-top:44px}h1{font-size:34px}.frase{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="proto"><span>Protótipo</span><button id="btoques" aria-pressed="false">Mostrar toques</button><button id="bfluxo">Mapa do fluxo</button></div>
+<main id="app"></main><section id="fluxo" hidden></section>
+<script src="dados.js"></script>
+<script>
+"use strict";
+const $app = document.getElementById("app"), $flu = document.getElementById("fluxo"), CH = "prototipo-niveis";
+const R = window.REAIS;
+function h(t, p = {}, ...f) { const e = document.createElement(t); for (const [k, v] of Object.entries(p)) { if (k === "html") e.innerHTML = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } e.append(...f.flat(Infinity).filter(x => x != null)); return e; }
+const zero = () => ({ fila: null, pos: 0, fim: false, dif: [], pulou: false });
+let T; try { T = { atual: "n1", l: {}, ...JSON.parse(localStorage.getItem(CH) || "{}") }; } catch { T = { atual: "n1", l: {} }; }
+let S = { ...zero(), ...T.l[T.atual] };
+const grava = () => { T.l[T.atual] = S; try { localStorage.setItem(CH, JSON.stringify(T)); } catch { /* sem espaço: segue sem salvar */ } };
+const abre = id => { T.atual = id; S = { ...zero(), ...T.l[id] }; };
+
+/* ---------- desenhos ---------- */
+const vira = (a, b, c) => `<svg viewBox="0 0 520 210" role="img" aria-label="${a}. A linha seguia para ${b}, mas vira para ${c}.">
+<path d="M20 150H250" stroke="#1a1f45" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M262 150H500" stroke="#aab3d0" stroke-width="7" stroke-dasharray="3 16" stroke-linecap="round" fill="none"/>
+<path class="anda" d="M250 150C310 150 300 62 370 62H480M462 46L482 62L462 78" stroke="#ff7a59" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="150" r="13" fill="#ffd04a" stroke="#1a1f45" stroke-width="4"/>
+<g class="rot" font-weight="700" fill="#1a1f45" font-family="Segoe UI,system-ui,sans-serif"><text x="20" y="128">${a}</text><text x="505" y="194" text-anchor="end" fill="#535a80" font-weight="600">esperado: ${b}</text><text x="500" y="34" text-anchor="end">${c}</text></g></svg>`;
+const segue = (a, c) => `<svg viewBox="0 0 520 130" role="img" aria-label="${a}. A linha segue em frente até ${c}."><path d="M20 80H250" stroke="#1a1f45" stroke-width="9" stroke-linecap="round"/><path class="anda" d="M250 80H490M472 62L494 80L472 98" stroke="#0a7a68" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="80" r="13" fill="#ffd04a" stroke="#1a1f45" stroke-width="4"/><g class="rot" font-weight="700" fill="#1a1f45" font-family="Segoe UI,system-ui,sans-serif"><text x="20" y="54">${a}</text><text x="500" y="44" text-anchor="end">${c}</text></g></svg>`;
+
+/* ---------- o caminho: cada nível usa o anterior ---------- */
+const NIV = [
+ { n: "Palavras", d: "O trabalho de cada palavra", l: [["Nome e característica", "substantivo, adjetivo", "n1"], ["Artigo e numeral", "o, uma, dois"], ["Verbo e advérbio", "a ação e como ela acontece"], ["Pronome", "ele, isso, que"], ["Preposição e conjunção", "palavras que ligam"]] },
+ { n: "Frases", d: "Como as palavras se juntam", l: [["Quem faz a ação", "sujeito"], ["O que completa o verbo", "objeto, regência"]] },
+ { n: "Ligações", d: "Como uma frase puxa a outra", l: [["Palavras que viram o jogo", "mas, porém, contudo", "con"], ["Causa, condição e concessão", "porque, se, embora"], ["Palavras que retomam", "isso, o qual"]] },
+ { n: "Regras", d: "Só fazem sentido com os níveis 1 a 3", l: [["Concordância", "as leis mudaram"], ["Crase", "à, às"], ["Vírgula e pontuação", ""], ["Lugar do pronome", "se tornou, tornou-se"]] },
+ { n: "Texto", d: "É aqui que a prova quer chegar", l: [["Trocar sem mudar o sentido", "reescrita"], ["Interpretação", ""], ["Redação oficial", ""]] },
+];
+const OUTRAS = [
+ ["Proteção de dados (LGPD)", ["O que é dado pessoal", "Quem é quem: titular, controlador, operador", "Quando a lei deixa usar um dado", "Direitos da pessoa", "ANPD, fiscalização e punição"]],
+ ["Direito administrativo", ["O que é administração pública", "Princípios", "Poderes e atos", "Servidores e processo", "Controle e improbidade"]],
+ ["Regulação", ["Por que o Estado regula", "O que é uma agência", "Lei das Agências", "Ferramentas de regulação", "Tecnologia e dados na regulação"]],
+];
+
+/* ---------- lições (conteúdo) ---------- */
+const nome = "<mark class='mn'>substantivo</mark>", como = "<mark class='mc'>adjetivo</mark>";
+const blocos = (...a) => `<div class="blocos">${a.map(([p, r, c]) => `<span class="${c || ""}"><i>${p}</i>${r ? `<small>${r}</small>` : ""}</span>`).join("")}</div>`;
+const LI = {
+ n1: { nivel: 0, ordem: 1, t: "Nome e característica", 
+  aprende: "Reconhecer dois tipos de palavra: a que dá nome (<b>substantivo</b>) e a que diz como a coisa é (<b>adjetivo</b>).",
+  serve: "Está no edital da ANPD (item 5.1, classes de palavras). Você vai usar em concordância e crase.", antes: "Nada. O caminho começa aqui.",
+  base: "Assunto: classes de palavras (morfologia).", reais: ["n1r1", "n1r2"],
+  resumo: [`${nome} dá nome: rua, lei, consenso`, `${como} diz como é: estreita, nova, notável`, "A mesma palavra pode mudar de tipo. Olhe a frase."], prox: "Artigo e numeral",
+  passos: [
+   { id: "a1", tipo: "ideia", t: "Cada palavra tem um trabalho", svg: blocos(["A"], ["rua", "dá nome", "nome"], ["estreita", "diz como é", "como"], ["alagou."]), p: "Numa frase, uma palavra dá nome, outra diz como a coisa é, outra mostra a ação.", obs: "Estudar o trabalho de cada palavra se chama <b>morfologia</b>. Hoje são só dois tipos." },
+   { id: "a2", tipo: "ideia", t: "Substantivo dá nome", p: "Pode ser nome de coisa, pessoa, lugar ou sentimento:", chips: ["casa", "servidor", "Brasil", "medo"], cor: "mn", obs: "<b>Dica:</b> quase sempre cabe “o” ou “a” antes. <b>A</b> casa, <b>o</b> servidor, <b>o</b> medo." },
+   { id: "b1", tipo: "varias", t: "Toque nos 3 substantivos", ops: ["rua", "chegou", "servidor", "feliz", "lei", "ontem"], certas: [0, 2, 4], sim: "A rua, o servidor, a lei. Os três dão nome.", nao: "São rua, servidor e lei. Teste com “o” ou “a” antes: a rua, o servidor, a lei." },
+   { id: "a3", tipo: "ideia", t: "Adjetivo diz como a coisa é", svg: blocos(["lei", "substantivo", "nome"], ["nova", "adjetivo", "como"]), p: "Ele acompanha um substantivo. Como é a lei? <b>Nova</b>.", obs: "Os dois mudam juntos: lei nov<b>a</b>, leis nov<b>as</b>." },
+   { id: "b2", tipo: "toque", t: "Toque no adjetivo", frase: ["O", "servidor", "honesto", "entregou", "o", "relatório."], certa: 2, sim: "Como é o servidor? Honesto. É o adjetivo.", nao: "É “honesto”. Pergunte: como é o servidor?" },
+   { id: "b3", tipo: "toque", t: "“Antigas” fala de qual substantivo? Toque nele", frase: ["As", "leis", "antigas", "confundiram", "o", "cidadão."], certa: 1, sim: "O que é antigo ali? As leis.", nao: "São as “leis”. Pergunte: o que é antigo ali?" },
+   { id: "a4", tipo: "ideia", t: "A mesma palavra pode mudar de trabalho", svg: blocos(["O"], ["jovem", "substantivo", "nome"], ["chegou."]) + "<div style='height:10px'></div>" + blocos(["O"], ["servidor", "substantivo", "nome"], ["jovem", "adjetivo", "como"], ["chegou."]), p: "Em cima, “jovem” dá nome à pessoa. Embaixo, diz como o servidor é.", obs: "Por isso, olhe a frase inteira. A prova gosta dessa troca." },
+   { id: "b4", tipo: "escolha", t: "Nesta frase, “velho” é o quê?", frase: "O velho sentou no banco.", ops: ["Substantivo", "Adjetivo"], certa: 0, sim: "“O velho” dá nome à pessoa que sentou.", nao: "É substantivo. “O velho” dá nome à pessoa que sentou. Não há outro nome para ele descrever." },
+   { id: "b5", tipo: "montar", t: "Monte a frase com o adjetivo certo", pecas: ["inteligência", "economiza água.", "A cidade", "inteligente"], certa: ["A cidade", "inteligente", "economiza água."], sim: "“Inteligente” diz como a cidade é. “Inteligência” é nome: a inteligência.", nao: "Fica: “A cidade inteligente economiza água.” “Inteligência” é nome: a inteligência." },
+   { id: "x", tipo: "exemplo", t: "Veja como resolver uma questão real", q: "n1x", palavras: ["notáveis"], passos: ["Ache a palavra: <b>notáveis</b>.", "Dá nome ou diz como é? Diz como são os cidadãos: <b>adjetivo</b>.", "O item diz a mesma coisa. <b>Bate</b>."], fim: "Gabarito oficial: CERTO.", guarda: "Guarde os 3 passos: ache a palavra, veja o trabalho dela, compare com o item." },
+   { id: "n1r1", tipo: "real", q: "n1r1", palavras: ["indigenista", "público", "militante"], ajuda: "“Respectivamente” quer dizer “na mesma ordem”.", porque: "Como é o etnólogo? Indigenista. O gestor? Público. O político? Militante. Os três dizem como é: adjetivos." },
+   { id: "n1r2", tipo: "real", q: "n1r2", palavras: ["consenso"], porque: "“Consenso” dá nome a um acordo: o consenso. É substantivo. E consenso é opinião de muitos, não de uma pessoa só." },
+  ],
+  outra: {
+   b1: { ops: ["triste", "cidade", "prova", "correu", "coragem", "hoje"], certas: [1, 2, 4], sim: "A cidade, a prova, a coragem. Os três dão nome.", nao: "São cidade, prova e coragem. Teste: a cidade, a prova, a coragem." },
+   b2: { frase: ["A", "agência", "publicou", "uma", "regra", "clara."], certa: 5, sim: "Como é a regra? Clara. É o adjetivo.", nao: "É “clara”. Pergunte: como é a regra?" },
+   b3: { t: "“Novo” fala de qual substantivo? Toque nele", frase: ["O", "cidadão", "leu", "o", "decreto", "novo."], certa: 4, sim: "O que é novo ali? O decreto.", nao: "É o “decreto”. Pergunte: o que é novo ali?" },
+   b4: { t: "Nesta frase, “velho” é o quê?", frase: "O carro velho parou.", ops: ["Substantivo", "Adjetivo"], certa: 1, sim: "Como é o carro? Velho. É adjetivo.", nao: "É adjetivo. Agora “velho” diz como o carro é." },
+   b5: { pecas: ["honestidade", "ajudou o cidadão.", "honesta", "A servidora"], certa: ["A servidora", "honesta", "ajudou o cidadão."], sim: "“Honesta” diz como a servidora é. “Honestidade” é nome.", nao: "Fica: “A servidora honesta ajudou o cidadão.” “Honestidade” é nome: a honestidade." } } },
+ con: { nivel: 2, ordem: 1, t: "Palavras que viram o jogo", 
+  aprende: "Reconhecer as palavras que ligam duas ideias contrárias: mas, porém, contudo.", serve: "Está no edital da ANPD (item 4.1, conectores). A prova troca uma palavra dessas por outra e pergunta se o sentido continua.", antes: "Os níveis 1 e 2: tipos de palavra e como a frase se monta.",
+  base: "Assunto: conectores (conjunções adversativas e conclusivas).", reais: ["r1", "r2"], prox: "Causa, condição e concessão",
+  resumo: ["<mark class='mv'>Vira o jogo</mark> mas, porém, contudo, todavia, entretanto, no entanto", "<mark class='ms'>Segue e conclui</mark> portanto, logo, por isso, por conseguinte"],
+  passos: [
+   { id: "i1", tipo: "ideia", t: "“Mas” vira o jogo", svg: vira("Estudei muito", "acertei", "errei"), p: "“Estudei muito, <mark class='mv'>mas</mark> errei.” Você esperava um acerto. O “mas” avisa que vem o contrário." },
+   { id: "p1", tipo: "toque", t: "Toque na palavra que vira o jogo", frase: ["O", "time", "jogou", "bem,", "mas", "perdeu."], certa: 4, sim: "Quem joga bem espera ganhar. O “mas” avisa que veio o contrário.", nao: "É o “mas”. Quem joga bem espera ganhar, e veio o contrário." },
+ { id: "i2", tipo: "ideia", t: "O “mas” tem irmãos", p: "Todas estas palavras viram o jogo:", chips: ["mas", "porém", "contudo", "todavia", "entretanto", "no entanto"], cor: "mv", obs: "Na prova, isso aparece como <b>oposição</b>, <b>contraste</b> ou valor <b>adversativo</b>." },
+ { id: "i3", tipo: "ideia", t: "Outras palavras seguem em frente", svg: segue("Estudei muito", "acertei"), p: "Aqui veio o que você já esperava. É uma <b>conclusão</b>:", chips: ["portanto", "logo", "por isso", "por conseguinte"], cor: "ms" },
+ { id: "p2", tipo: "escolha", t: "Complete a frase", frase: "O celular é caro, ___ a bateria dura pouco.", ops: ["mas", "portanto"], certa: 0,
+   sim: "De um celular caro se espera bateria boa. Veio o contrário, então a frase vira.", nao: "De um celular caro se espera bateria boa. Veio o contrário, então a palavra é “mas”." },
+ { id: "p3", tipo: "varias", t: "Toque nas 3 que viram o jogo", ops: ["porém", "portanto", "contudo", "logo", "todavia", "por isso"], certas: [0, 2, 4],
+   sim: "Porém, contudo e todavia viram. As outras três concluem.", nao: "Viram: porém, contudo e todavia. Concluem: portanto, logo e por isso." },
+ { id: "p4", tipo: "montar", t: "Monte uma frase em que o jogo vira", pecas: ["a rua não alagou.", "Choveu muito;", "portanto,", "no entanto,"], certa: ["Choveu muito;", "no entanto,", "a rua não alagou."],
+   sim: "Com muita chuva, você espera alagamento. Não alagou, então o jogo virou.", nao: "Fica: “Choveu muito; no entanto, a rua não alagou.” Você esperava alagamento, e veio o contrário." },
+ { id: "x", tipo: "exemplo", t: "Veja como resolver uma questão real", q: "ex", palavras: ["Entretanto"], passos: ["Ache a palavra: <b>Entretanto</b>.", "Ela vira ou segue? É irmã do “mas”: <b>vira</b>.", "O item diz que ela traz <b>conclusão</b>. Não bate."], fim: "Gabarito oficial: ERRADO.", guarda: "Guarde os 3 passos: ache a palavra, veja se vira ou segue, compare com o item." },
+ { id: "r1", tipo: "real", q: "r1", palavras: ["contudo"], porque: "“Contudo” vira o jogo, como “mas”. “Portanto” conclui. Trocar um pelo outro muda o sentido." },
+ { id: "r2", tipo: "real", q: "r2", palavras: ["mas"], porque: "“Valor adversativo” é o nome que a prova dá para “vira o jogo”. É o trabalho do “mas” neste trecho." },
+  ],
+  outra: { p1: { frase: ["Saí", "cedo,", "mas", "cheguei", "atrasado."], certa: 2, sim: "Quem sai cedo espera chegar na hora. O “mas” avisa que veio o contrário.", nao: "É o “mas”. Quem sai cedo espera chegar na hora, e veio o contrário." },
+ p2: { frase: "Dormi mal, ___ estou com sono.", ops: ["contudo", "por isso"], certa: 1, sim: "Quem dorme mal fica com sono. Era o esperado, então a frase segue em frente.", nao: "Quem dorme mal fica com sono. Era o esperado, então é “por isso”." },
+ p3: { ops: ["logo", "entretanto", "no entanto", "portanto", "mas", "por conseguinte"], certas: [1, 2, 4], sim: "Entretanto, no entanto e mas viram. As outras três concluem.", nao: "Viram: entretanto, no entanto e mas. Concluem: logo, portanto e por conseguinte." },
+ p4: { pecas: ["ninguém reclamou.", "logo,", "O ônibus atrasou;", "todavia,"], certa: ["O ônibus atrasou;", "todavia,", "ninguém reclamou."], sim: "Com atraso, você espera reclamação. Não teve, então o jogo virou.", nao: "Fica: “O ônibus atrasou; todavia, ninguém reclamou.” Você esperava reclamação, e veio o contrário." } } },
+};
+const por = id => LI[T.atual].passos.find(x => x.id === id);
+
+/* ---------- telas ---------- */
+let sai = null;
+function tela(miolo, pe, topo) {
+  $flu.hidden = true; $app.hidden = false;
+  $app.replaceChildren(...[topo, h("div", { className: "miolo" }, miolo), pe && h("div", { className: "pe", id: "pe" }, pe)].filter(Boolean));
+  scrollTo(0, 0); const t = $app.querySelector("h1,h2"); if (t) { t.tabIndex = -1; t.style.outline = "none"; t.focus({ preventScroll: true }); }
+}
+const bt = (t, f, d) => h("button", { className: "bt", textContent: t, onclick: f, disabled: !!d });
+const txt = (t, f) => h("button", { className: "txt", textContent: t, onclick: f });
+
+const escada = i => h("ol", { className: "escada", ariaLabel: `Caminho de Português. Você está no nível ${i + 1} de 5, ${NIV[i].n}.` }, NIV.map((x, k) => h("li", { className: k === i ? "aqui" : "", style: `padding-bottom:${10 + k * 17}px` }, h("b", { textContent: k + 1 }), x.n)));
+const onde = () => { const l = LI[T.atual]; return h("p", { className: "suave", textContent: `Português · Nível ${l.nivel + 1}: ${NIV[l.nivel].n} · Lição ${l.ordem} de ${NIV[l.nivel].l.length}` }); };
+function hoje() {
+  const l = LI[T.atual], meio = S.fila && !S.fim, novo = !Object.values(T.l).some(x => x.fila);
+  const p = meio && por(S.fila[S.pos]);
+  tela([novo ? null : onde(),
+    h("h1", { textContent: novo ? "Português, do começo" : l.t }),
+    novo ? h("p", { textContent: "São 5 níveis. Cada um usa o que você aprendeu no anterior." }) : null,
+    escada(l.nivel),
+    h("p", { html: S.fim ? `Lição feita. Ela volta ${S.dif.length ? "amanhã" : "em 7 dias"}, com outras questões. A próxima será <b>${l.prox}</b>, que ainda não existe neste protótipo.` : meio ? `Você parou no passo ${S.pos + 1} de ${S.fila.length}: <b>${p.t || "questão real"}</b>.` : `Primeira lição do nível: <b>${l.t}</b>.` })],
+    [S.fim ? bt("Refazer a lição", () => { S = zero(); licao(); }) : bt(meio ? "Continuar de onde parei" : "Começar", () => meio ? licao() : abertura()), txt("Ver o caminho todo", mapa), meio ? txt("Rever a introdução", abertura) : null]);
+}
+/* apresentação: o que é, para que serve, o que precisa saber antes */
+function abertura() {
+  const l = LI[T.atual], linha = (a, b) => [h("dt", { textContent: a }), h("dd", { html: b, style: "margin-top:-12px" })];
+  tela([onde(), h("h1", { textContent: l.t }), h("dl", { className: "quadro" }, linha("O que você vai aprender", l.aprende), linha("Para que serve", l.serve), linha("O que precisa saber antes", l.antes)),
+    h("p", { textContent: `${l.passos.length} passos curtos: explico, você pratica e fecha com 2 questões reais.` })],
+    [bt(S.fila && !S.fim ? "Continuar a lição" : "Vamos lá", licao), S.fila ? null : txt("Já sei isso, quero pular", pular), txt("Voltar", hoje)]);
+}
+function pular() {
+  tela([h("h1", { textContent: "Vamos direto às questões reais" }), h("p", { textContent: "São 2, do Cebraspe. Se acertar as duas, a lição fica marcada como sabida. Se errar, ela continua aqui." })],
+    [bt("Fazer as 2 questões", () => { S = { ...zero(), fila: [...LI[T.atual].reais], pulou: true }; grava(); licao(); }), txt("Voltar", abertura)]);
+}
+/* abrir uma lição lá da frente: avisa o que falta, mas não prende */
+function cedo(id) {
+  const l = LI[id];
+  tela([h("h1", { textContent: "Esta lição vem mais à frente" }), h("p", { html: `<b>${l.t}</b> é do nível ${l.nivel + 1}. Ela usa: ${l.antes.charAt(0).toLowerCase() + l.antes.slice(1)}` }), h("p", { textContent: "Você pode abrir assim mesmo. Só pode parecer mais difícil." })],
+    [bt("Seguir a ordem", () => { abre("n1"); hoje(); }), txt("Abrir assim mesmo", () => { abre(id); abertura(); })]);
+}
+function licao() {
+  const l = LI[T.atual];
+  if (!R) return erro();
+  if (!S.fila || S.fim) S = { ...zero(), fila: l.passos.map(x => x.id) };
+  grava(); passo();
+}
+function topo() {
+  const pc = Math.round(100 * S.pos / S.fila.length);
+  return h("div", { className: "cab" }, h("button", { ariaLabel: "Sair e salvar", textContent: "×", onclick: hoje }),
+    h("div", { className: "barra", role: "progressbar", ariaLabel: "Progresso da lição", ariaValueNow: String(S.pos), ariaValueMin: "0", ariaValueMax: String(S.fila.length) }, h("i", { style: `width:${pc}%` })),
+    h("span", { className: "suave", textContent: `${S.pos + 1} de ${S.fila.length}` }));
+}
+function adiante() { S.pos++; if (S.pos >= S.fila.length) { S.fim = true; grava(); fim(); } else { grava(); passo(); } }
+function errou(s) {   // volta uma vez, antes das questões reais
+  if (!S.dif.includes(s.id)) { S.dif.push(s.id); if (s.tipo !== "real") { let i = S.fila.findIndex((x, k) => k > S.pos && x === "x" || LI[T.atual].reais.includes(x)); S.fila.splice(i < 0 ? S.fila.length : i, 0, s.id); } }
+  grava();
+}
+function resposta(s, ok, tit, por, extra) {
+  const pe = document.getElementById("pe"), volta = !ok && s.tipo !== "real" && !S.dif.includes(s.id);
+  if (!ok) errou(s);
+  const c = bt("Continuar", adiante);
+  pe.replaceChildren(h("div", { className: "resp salta " + (ok ? "sim" : "nao"), role: "status" }, h("b", { textContent: tit }), h("p", { html: por }), volta ? h("p", { className: "suave", style: "margin-top:6px", textContent: "Daqui a pouco vem outra parecida para você tentar de novo." }) : null, extra), c);
+  c.focus({ preventScroll: true }); pe.scrollIntoView({ block: "end" });
+}
+const nota = (s, ok) => resposta(s, ok, ok ? "Isso!" : "Quase.", ok ? s.sim : s.nao);
+
+function passo() {
+  const id = S.fila[S.pos], de_novo = S.fila.indexOf(id) < S.pos, s = de_novo ? { ...por(id), ...LI[T.atual].outra[id] } : por(id), tit = h("h2", { textContent: s.t || "" }), repete = de_novo ? h("p", { className: "suave", textContent: "Mais uma chance, com outra frase" }) : null;
+  const conf = bt("Conferir", null, true);
+  if (s.tipo === "ideia") {
+    return tela([tit, s.svg ? h("div", { className: s.svg.startsWith("<svg") ? "pista" : "", html: s.svg }) : null, h("p", { html: s.p }), s.chips ? h("p", { className: "frase", style: "font-size:22px" }, s.chips.flatMap(c => [h("mark", { className: s.cor, textContent: c }), " "])) : null, s.obs ? h("p", { html: s.obs }) : null], bt("Entendi", adiante), topo());
+  }
+  if (s.tipo === "toque" || s.tipo === "escolha") {
+    let sel = null; const lista = s.tipo === "toque" ? s.frase : s.ops;
+    const bs = lista.map((p, i) => h("button", { className: s.tipo === "toque" ? "" : "op", textContent: p, ariaPressed: "false", onclick: () => { sel = i; bs.forEach((b, k) => b.ariaPressed = String(k === i)); conf.disabled = false; if (vaga) vaga.textContent = p; } }));
+    let vaga = null, corpo;
+    if (s.tipo === "toque") corpo = h("p", { className: "frase" }, bs.flatMap(b => [b, " "]));
+    else { const [a, b] = s.frase.split("___"); if (b != null) vaga = h("span", { className: "vaga", textContent: "\u00a0" }); corpo = [h("p", { className: "frase" }, a, vaga, b), h("div", { className: "ops" }, bs)]; }
+    conf.onclick = () => { bs.forEach((b, i) => { b.disabled = true; if (i === s.certa) b.classList.add("sim"); else if (i === sel) b.classList.add("nao"); }); nota(s, sel === s.certa); };
+    return tela([repete, tit, corpo], conf, topo());
+  }
+  if (s.tipo === "varias") {
+    const sel = new Set(), bs = s.ops.map((p, i) => h("button", { className: "op", textContent: p, ariaPressed: "false", onclick: () => { sel.has(i) ? sel.delete(i) : sel.size < 3 && sel.add(i); bs[i].ariaPressed = String(sel.has(i)); conf.disabled = sel.size !== 3; q.textContent = `${sel.size} de 3 escolhidas`; } }));
+    const q = h("p", { className: "suave", role: "status", textContent: "0 de 3 escolhidas" });
+    conf.onclick = () => { bs.forEach((b, i) => { b.disabled = true; if (s.certas.includes(i)) b.classList.add("sim"); else if (sel.has(i)) b.classList.add("nao"); }); nota(s, s.certas.every(i => sel.has(i))); };
+    return tela([repete, tit, h("div", { className: "ops chips" }, bs), q], conf, topo());
+  }
+  if (s.tipo === "montar") {
+    let usa = []; const cima = h("div", { className: "monta", ariaLabel: "Sua frase" }), baixo = h("div", { className: "ops chips" });
+    const des = () => { cima.replaceChildren(...usa.map(p => h("button", { className: "op", textContent: p, onclick: () => { usa = usa.filter(x => x !== p); des(); } }))); baixo.replaceChildren(...s.pecas.filter(p => !usa.includes(p)).map(p => h("button", { className: "op", textContent: p, onclick: () => { if (usa.length < 3) { usa.push(p); des(); } } }))); conf.disabled = usa.length !== 3; };
+    des(); conf.onclick = () => { $app.querySelectorAll(".op").forEach(b => b.disabled = true); nota(s, usa.join() === s.certa.join()); };
+    return tela([repete, tit, h("p", { className: "suave", textContent: "Toque em 3 peças, na ordem. Sobra uma. Para tirar, toque nela de novo." }), cima, baixo], conf, topo());
+  }
+  const q = R[s.q], achar = new RegExp(`(?<!\\p{L})(${s.palavras.join("|")})(?!\\p{L})`, "u");
+  const trecho = h("p", { className: "trecho" }, q.trecho.split(achar).map(x => s.palavras.includes(x) ? h("mark", { className: "mq", textContent: x }) : x));
+  const selo = h("span", { className: "selo", textContent: `Questão real · ${q.org.replace(/ 2\d( .*)?$/, "")} ${q.ano}` });
+  const fonte = () => h("p", { className: "suave", style: "margin-top:8px" }, "Explicação do treino, não da banca. ", h("a", { href: q.prova, target: "_blank", rel: "noopener", textContent: `Prova (item ${q.n})` }), " · ", h("a", { href: q.gab, target: "_blank", rel: "noopener", textContent: "Gabarito oficial" }));
+  const todo = q.texto ? h("details", {}, h("summary", { textContent: "Ver o texto todo" }), h("div", { className: "todo", textContent: q.texto })) : null;
+  if (s.tipo === "exemplo") {
+    let n = 0; const ol = h("ol", { style: "margin:0;padding-left:24px;display:grid;gap:10px" }), b = bt("Ver o 1º passo", () => { if (n < s.passos.length) { ol.append(h("li", { html: s.passos[n++] })); b.textContent = n < s.passos.length ? `Ver o ${n + 1}º passo` : "Ver a resposta"; ol.lastChild.scrollIntoView({ block: "center" }); } else if (n === s.passos.length) { n++; ol.after(h("div", { className: "resp nao salta", role: "status" }, h("b", { textContent: s.fim }), h("p", { textContent: s.guarda }), fonte())); b.textContent = "Agora eu tento"; b.scrollIntoView({ block: "end" }); } else adiante(); });
+    return tela([tit, selo, trecho, h("p", { className: "item", textContent: q.item }), ol], b, topo());
+  }
+  const resp = v => { const ok = v === q.g; $app.querySelectorAll(".par button").forEach(b => b.disabled = true);
+    resposta(s, ok, `${v === "" ? "Tudo bem não saber." : ok ? "Você acertou uma questão real." : "Essa pegou você."} Gabarito: ${q.g === "C" ? "CERTO" : "ERRADO"}.`, s.porque, fonte()); };
+  const par = h("div", { className: "ops par", style: "grid-template-columns:1fr 1fr 1fr" }, ...[["Certo", "C"], ["Errado", "E"]].map(([t, v]) => h("button", { className: "op", style: "text-align:center", textContent: t, onclick: () => resp(v) })), h("button", { className: "op", style: "text-align:center;font-weight:500", textContent: "Não sei", onclick: () => resp("") }));
+  tela([selo, trecho, h("p", { className: "item", textContent: q.item }), s.ajuda ? h("p", { className: "suave", textContent: s.ajuda }) : null, todo], par, topo());
+}
+function fim() {
+  const l = LI[T.atual], n = S.dif.length, errouReal = S.dif.some(x => l.reais.includes(x)), feitas = NIV[l.nivel].l.filter(x => x[2] && T.l[x[2]]?.fim).length;
+  tela([onde(), h("h1", { textContent: S.pulou ? (errouReal ? "Vale fazer a lição" : "Você já sabia esta parte") : "O que você já sabe agora" }),
+    h("ul", { className: "quadro", style: "list-style:none;margin:0" }, l.resumo.map(x => h("li", { html: x }))),
+    h("p", { textContent: n ? `Amanhã você revê ${n === 1 ? "o ponto que travou" : `os ${n} pontos que travaram`}, com outras questões.` : "Tudo certo de primeira. Volta em 7 dias, com outras questões." }),
+    h("p", { html: `Nível ${l.nivel + 1}: ${feitas} de ${NIV[l.nivel].l.length} lições. Depois vem <b>${l.prox}</b>.` }),
+    h("p", { className: "suave", textContent: l.base })],
+    [S.pulou && errouReal ? bt("Fazer a lição", () => { S = zero(); abertura(); }) : bt("Terminar por hoje", hoje), txt("Ver o caminho todo", mapa)]);
+}
+function mapa() {
+  const item = ([a, b, id], i, niv) => { const st = id && T.l[id], corpo = [h("span", { className: "bola", textContent: st?.fim ? "✓" : i + 1 }), h("span", {}, h("b", { textContent: a }), h("small", { textContent: [b, !id ? "ainda não feita" : st?.fim ? "feita" : st?.fila ? "você parou aqui" : ""].filter(Boolean).join(" · ") }))];
+    return h("li", {}, id ? h("button", { onclick: () => { if (niv > 0 && !T.l[id]) return cedo(id); abre(id); S.fila ? hoje() : abertura(); } }, corpo) : h("div", { className: "fora" }, corpo)); };
+  tela([h("h1", { textContent: "Caminho de Português" }), h("p", { className: "suave", textContent: "Cada nível usa o anterior. No fim de cada um, haverá questões misturadas para ver se você está pronto para subir (ainda não feitas)." }),
+    ...NIV.flatMap((x, k) => [h("h2", { className: "nivel", textContent: `Nível ${k + 1}: ${x.n}` }), h("p", { className: "suave", style: "margin-top:-14px", textContent: x.d }), h("ol", { className: "lista" }, x.l.map((y, i) => item(y, i, k)))])],
+    [bt("Voltar para hoje", hoje), txt("Outras matérias", materias)]);
+}
+function materias() {
+  tela([h("h1", { textContent: "Outras matérias" }), h("p", { textContent: "Também começam do zero e sobem em 5 níveis. Nenhuma lição foi feita ainda." }),
+    ...OUTRAS.map(([a, l]) => h("section", { className: "quadro" }, h("h2", { style: "font-size:20px", textContent: a }), h("ol", { style: "margin:0;padding-left:24px" }, l.map(x => h("li", { textContent: x })))))],
+    [bt("Voltar para Português", mapa)]);
+}
+/* estados */
+const carregando = () => tela([h("h2", { textContent: "Abrindo a lição…" }), h("div", { className: "osso", style: "width:70%" }), h("div", { className: "osso" }), h("div", { className: "osso", style: "width:45%" })]);
+const erro = () => tela([h("h1", { textContent: "As questões não abriram" }), h("p", { textContent: "O arquivo de questões não foi encontrado. O que você já fez continua salvo." })], [bt("Tentar de novo", () => location.reload()), txt("Voltar para hoje", hoje)]);
+const vazio = () => tela([h("h1", { textContent: "Nada para rever hoje" }), h("p", { textContent: "As revisões aparecem aqui no dia certo. Você não precisa lembrar." })], [bt("Ir para a lição", hoje)]);
+const revisar = () => tela([h("p", { className: "suave", textContent: "Português · Revisão" }), h("h1", { textContent: "2 questões voltaram hoje" }), h("p", { textContent: "São sobre substantivo e adjetivo. Depois delas, vem a lição nova." })], [bt("Rever agora", () => { abre("n1"); S = { ...zero(), fila: ["n1r1", "n1r2"] }; grava(); licao(); }), txt("Ir direto para a lição", hoje)]);
+
+/* mapa do fluxo (só do protótipo) */
+function fluxo() {
+  $app.hidden = true; $flu.hidden = false;
+  const ir = id => () => { abre("n1"); S = { ...zero(), fila: LI.n1.passos.map(x => x.id) }; S.pos = S.fila.indexOf(id); passo(); };
+  const g = (t, a) => [h("h2", { textContent: t }), h("ol", { className: "colunas" }, a.map(([b, d, f]) => h("li", {}, h("button", { onclick: f }, h("b", { textContent: b }), h("small", { textContent: d })))))];
+  const doZero = f => () => { T = { atual: "n1", l: {} }; S = zero(); f(); };
+  $flu.replaceChildren(h("h1", { textContent: "Mapa do fluxo" }), h("p", { className: "suave", style: "margin:6px 0 22px", textContent: "Toque em um quadro para abrir a tela." }),
+    ...g("Caminho principal", [["1. Hoje", "Mostra os 5 níveis e onde você está.", doZero(hoje)], ["2. Introdução", "O que é, para que serve, o que precisa saber antes.", doZero(abertura)], ["3. Ideia", "Explica antes de perguntar.", ir("a1")], ["4. Escolher várias", "Primeira prática, bem simples.", ir("b1")], ["5. Tocar na palavra", "Acha o adjetivo na frase.", ir("b2")], ["6. Montar frase", "Toca nas peças em ordem.", ir("b5")], ["7. Exemplo resolvido", "Um passo por toque.", ir("x")], ["8. Questão real", "Certo, errado ou não sei.", ir("n1r1")], ["9. Fim", "O que você já sabe e o que vem depois.", () => { abre("n1"); S = { ...zero(), fila: LI.n1.passos.map(x => x.id), fim: true }; grava(); fim(); }]]),
+    ...g("Outros caminhos", [["Caminho todo", "5 níveis de Português.", mapa], ["Outras matérias", "Os níveis de cada uma.", materias], ["Já sei isso", "Leva às 2 questões reais.", doZero(pular)], ["Lição lá da frente", "Avisa o que falta, mas deixa abrir.", () => cedo("con")], ["Parou no meio", "Diz a lição e o passo.", () => { abre("n1"); S = { ...zero(), fila: LI.n1.passos.map(x => x.id), pos: 3 }; grava(); hoje(); }], ["Dia de revisão", "Exemplo de como ficaria.", revisar]]),
+    ...g("Estados", [["Carregando", "Enquanto abre.", carregando], ["Nada para rever", "Revisão vazia.", vazio], ["Erro", "Se as questões não abrirem.", erro]]));
+  scrollTo(0, 0);
+}
+document.getElementById("bfluxo").onclick = fluxo;
+document.getElementById("btoques").onclick = e => { const l = document.body.classList.toggle("toques"); e.target.ariaPressed = String(l); e.target.textContent = l ? "Esconder toques" : "Mostrar toques"; };
+hoje();
+</script>
+</body>
+</html>

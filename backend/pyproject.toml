@@ -1,0 +1,31 @@
+# O que o back usa, com a versão exata em que foi testado. Instalar: py -3.12 -m pip install ".[test]"
+[project]
+name = "estudo-anpd"
+version = "2.0.0"
+description = "Sistema de estudo para o concurso da ANPD, cargo de TI: o servidor"
+requires-python = ">=3.12"
+dependencies = ["fastapi==0.170.8", "uvicorn==0.58.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "httpx==0.29.0"]
+dev = ["ruff==0.15.0"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+# é um programa, não uma biblioteca: o pip só instala o que está em dependencies
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+"app/services/prompts.py" = ["E501"]
+"app/services/hint_guard.py" = ["E501"]

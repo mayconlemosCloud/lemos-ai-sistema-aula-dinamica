@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockup do novo layout</title>
+<style>
+@font-face{font-family:Titulo;src:url(fontes/bricolage800.woff2);font-weight:800}
+@font-face{font-family:Texto;src:url(fontes/figtree400.woff2);font-weight:400}
+@font-face{font-family:Texto;src:url(fontes/figtree700.woff2);font-weight:700}
+:root{color-scheme:light;--tinta:#1a1f45;--suave:#555b7d;--azul:#3142c9;--azul2:#222f9c;--linha:#d9dced;--por:#ffcb3d;--seg:#b9adff;--dad:#6fdcc3;--red:#ff9f86;--mao:"Segoe Print","Bradley Hand",cursive}
+*{box-sizing:border-box;margin:0}body{background:#e4e6f1;color:var(--tinta);font:17px/1.5 Texto,sans-serif;padding:40px clamp(12px,4vw,64px) 80px}
+h1,h2,h3{font-family:Titulo,sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.doc>h1{font-size:34px}.doc>p{max-width:64ch;margin-top:8px}.doc>h2{font-size:26px;margin:56px 0 18px}
+.fila{display:flex;flex-wrap:wrap;gap:44px 32px}figure{width:360px;max-width:100%}figcaption{margin-bottom:12px;min-height:78px}figcaption b{display:block}figcaption span{color:var(--suave);font-size:15px;line-height:1.4;display:block}
+.pc{width:100%;margin-bottom:48px}.pc figcaption{min-height:0}
+.tela{background:#fff;overflow:hidden;position:relative;display:flex;flex-direction:column;width:360px;height:780px;border-radius:32px;box-shadow:0 0 0 8px var(--tinta)}
+.pc .tela{width:1440px;height:860px;border-radius:18px;box-shadow:0 0 0 10px var(--tinta)}
+/* peças: 3 tamanhos de texto por tela */
+.g{font:800 27px/1.12 Titulo,sans-serif;letter-spacing:-.01em}.p{font-size:14px;color:var(--suave)}.b{font-weight:700}
+.bt{display:block;background:var(--azul);color:#fff;font-weight:700;text-align:center;border-radius:16px;padding:15px 22px;box-shadow:0 4px 0 var(--azul2)}
+.cab{display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;flex:none}.cab>b{width:28px;text-align:center;font-size:24px;font-weight:400}
+.seg{flex:1;display:flex;gap:4px}.seg i{flex:1;height:8px;border-radius:9px;background:rgba(26,31,69,.2)}.seg i.f{background:var(--tinta)}
+.palco{display:flex;flex-direction:column;flex:none}.palco svg{display:block;width:100%}
+.folha{flex:1;background:#fff;padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px}.folha .bt,.fundo .bt{margin-top:auto}
+.por{background:var(--por)}.seg_{background:var(--seg)}.dad{background:var(--dad)}.red{background:var(--red)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}.ico svg{width:34px;height:34px}
+.cinza{background:#e9ebf5}
+.trilha{position:relative;display:grid;gap:12px}.trilha>div{display:flex;gap:14px;align-items:flex-start;position:relative}.trilha>div:not(:last-child)::after{content:"";position:absolute;left:24px;top:56px;height:calc(100% - 48px);width:4px;background:var(--linha)}
+.trilha .t{flex:1;line-height:1.3}.trilha .ok{color:#0a6f5f;font-weight:700;font-size:14px}
+.aba{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linha);position:absolute;left:0;right:0;bottom:0;background:#fff;height:64px;text-align:center;align-items:center;font-size:14px}.aba b{color:var(--azul)}.aba b::before{content:"";display:block;width:34px;height:4px;border-radius:4px;background:var(--azul);margin:0 auto 5px}
+.op{border:2px solid #aeb4d3;border-radius:18px;padding:13px 16px;font-weight:700;background:#fff}.op.foto{padding:0;overflow:hidden;text-align:center}.op.foto svg{display:block;width:100%}.op.foto span{display:block;padding:9px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.certa{border-color:#0a7a68;background:#def6f0}.errada{border-color:#c2371a;background:#ffe9e2}
+.fundo{margin-top:auto;padding:18px 20px 24px;display:flex;flex-direction:column;gap:10px}.fundo.sim{background:#c9f2e7}.fundo.nao{background:#ffddd2}.fundo .bt{margin-top:6px}
+.selo{display:inline-block;background:var(--tinta);color:#fff;border-radius:9px;padding:4px 11px;font-size:14px;font-weight:700;align-self:flex-start}
+.cita{border-left:4px solid var(--por);padding-left:14px}.cita mark{background:var(--por);color:inherit;border-radius:4px;padding:0 3px}
+.barra{height:8px;border-radius:9px;background:#e9ebf5;overflow:hidden;margin-top:7px}.barra i{display:block;height:100%;background:var(--azul)}
+.lin{display:flex;gap:14px;align-items:center}.lin .t{flex:1;line-height:1.25}
+svg text{font-family:Texto,sans-serif;font-weight:700;fill:var(--tinta)}svg .m{font-family:var(--mao);font-size:16px;fill:#a32a10}svg .s{fill:none;stroke:#a32a10;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}svg .z{stroke:var(--azul2)}svg .mz{fill:var(--azul2)}
+/* computador */
+.top{height:76px;display:flex;align-items:center;gap:36px;padding:0 56px;border-bottom:1px solid var(--linha);flex:none}.top .a{color:var(--azul);font-weight:700;border-bottom:4px solid var(--azul);padding:22px 0 18px}.top .d{margin-left:auto}
+.pc .g{font-size:46px}.pc .med{font-size:20px}
+.sem{display:grid;grid-template-columns:repeat(7,1fr);position:relative}.sem>div{text-align:center;padding:0 8px;position:relative;line-height:1.3}.sem .ico{margin:0 auto 10px;width:64px;height:64px;border-radius:20px;position:relative}.sem .ico svg{width:42px;height:42px}.sem>div:not(:last-child)::after{content:"";position:absolute;top:30px;left:calc(50% + 40px);width:calc(100% - 80px);height:4px;border-radius:4px;background:var(--linha)}
+.hoje{outline:4px solid var(--azul);outline-offset:3px}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px}
+</style></head><body><div class="doc">
+<h1>Mockup do novo layout</h1><p>É um desenho, não tem clique. Os textos e as questões são das aulas de verdade. O andamento mostrado (quinta, 31 de dezembro, uma aula feita) é exemplo.</p>
+<h2>No celular</h2><div class="fila" id="cel"></div>
+<h2>No computador</h2><div id="pc"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#a32a10" stroke-width="2.2" stroke-linecap="round"/></marker>
+<marker id="pz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#222f9c" stroke-width="2.2" stroke-linecap="round"/></marker></defs></svg>
+<script src="js/edital.js"></script>
+<script>
+const T="#1a1f45", W="#fff";
+const svg=(w,h,x,e="")=>`<svg viewBox="0 0 ${w} ${h}" ${e} aria-hidden="true">${x}</svg>`;
+const r=(x,y,w,h,c,rx=0,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" ${e}/>`;
+const ci=(x,y,R,c,e="")=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${c}" ${e}/>`;
+const li=(d,c=T,l=4,e="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const pa=(d,c,e="")=>`<path d="${d}" fill="${c}" ${e}/>`;
+const tx=(x,y,s,f=17,a="middle",e="")=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="${a}" ${e}>${s}</text>`;
+const mao=(x,y,s,z="",a="middle")=>`<text class="m ${z&&"mz"}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const seta=(d,z="")=>`<path class="s ${z}" d="${d}" marker-end="url(#${z?"pz":"pt"})"/>`;
+const g=(t,x)=>`<g transform="${t}">${x}</g>`;
+// ícones 40x40, um por matéria
+const I={
+"Português":r(3,10,20,22,W,5)+tx(13,27,"a",17)+r(18,5,19,20,T,5)+`<text x="27.500" y="20" font-size="15" text-anchor="middle" style="fill:#fff">B</text>`,
+"Segurança da informação":li("M13 18V12a7 7 0 0 1 14 0v6")+r(7,17,26,19,W,6)+ci(20,25,3,T)+li("M20 26v5",T,3),
+"Proteção de dados e ambiente digital":pa("M20 3L35 8V20C35 29 28 35 20 38C12 35 5 29 5 20V8Z",W)+ci(20,16,5,T)+pa("M11 29a9 8 0 0 1 18 0Z",T),
+"Redes e nuvem":li("M20 20L8 9M20 20L32 9M20 20L8 32M20 20L32 32",T,3)+ci(20,20,7,W)+[[8,9],[32,9],[8,32],[32,32]].map(p=>ci(...p,4.5,T)).join(""),
+"Ética pública":li("M20 6V33M11 34H29M7 12H33",T,3.4)+pa("M2 22a6 6 0 0 0 12 0Z",T)+pa("M26 22a6 6 0 0 0 12 0Z",T)+li("M8 12L3 22M8 12L13 22M32 12L27 22M32 12L37 22",T,1.800),
+"Noções de regulação":r(5,5,30,30,W,6)+li("M12 14l3 3 5-6M12 26l3 3 5-6",T,3)+li("M25 15h5M25 27h5",T,3),
+"Direito administrativo":pa("M4 15L20 5L36 15Z",T)+li("M9 18V31M17 18V31M24 18V31M31 18V31",T,3.4)+li("M5 35H35",T,4),
+"Segurança de redes e defesa cibernética":r(4,8,32,24,W,4)+li("M4 16H36M4 24H36M14 8v8M26 8v8M20 16v8M14 24v8M26 24v8",T,2.6)+r(4,8,32,24,"none",4,`stroke="${T}" stroke-width="2.6"`),
+"Criptografia":ci(12,20,8,W,`stroke="${T}" stroke-width="4"`)+li("M20 20H36V27M29 20V26",T,4),
+"Vírus e engenharia reversa":li("M20 4V36M4 20H36M9 9L31 31M31 9L9 31",T,3)+ci(20,20,9,T)+ci(17,18,2,W)+ci(23,23,2,W),
+"Banco de dados":pa("M6 10V31C6 38 34 38 34 31V10Z",W)+`<ellipse cx="20" cy="10" rx="14" ry="5" fill="${T}"/>`+li("M6 18C6 24 34 24 34 18M6 26C6 32 34 32 34 26",T,2.6),
+"Inteligência artificial":r(8,8,24,24,W,6,`stroke="${T}" stroke-width="3"`)+tx(20,26,"IA",14)+li("M14 3v4M26 3v4M14 33v4M26 33v4M3 14h4M3 26h4M33 14h4M33 26h4",T,3),
+"Programação":li("M13 10L4 20L13 30M27 10L36 20L27 30M23 7L17 33"),
+"Sistemas operacionais e investigação digital":r(3,6,26,20,W,4,`stroke="${T}" stroke-width="3"`)+li("M10 32h10",T,3)+ci(28,25,6,W,`stroke="${T}" stroke-width="3.400"`)+li("M33 30L37 35"),
+"Governança e leis de TI":pa("M8 3H27L34 10V37H8Z",W)+li("M14 14H26M14 21H28M14 28H22",T,3)
+};
+const ic=(m,c,k="")=>`<div class="ico ${c} ${k}">${svg(40,40,I[m])}</div>`;
+// pessoas da história: só o busto
+const gente=(q,x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,{
+ana:pa("M-46 74C-46 38 -26 30 0 30S46 38 46 74Z",W)+pa("M-22 32H22L28 74H-28Z","#e4573d")+r(-9,14,18,24,"#a8663f",8)+pa("M-31 -4C-34 -40 34 -40 31 -4C36 14 30 24 26 26H-26C-30 24 -36 14 -31 -4Z","#33202a")+`<ellipse cx="0" cy="0" rx="22" ry="25" fill="#bf7b50"/>`+pa("M-24 -20C-42 -28 -30 -52 -14 -46C-6 -60 12 -60 16 -46C34 -50 40 -26 24 -20Z",W)+r(-24,-24,48,9,"#e6e8f4",4)+ci(-8,0,2.6,T)+ci(8,0,2.6,T)+li("M-7 11Q0 17 7 11",T,2.6),
+beto:pa("M-46 74C-46 38 -26 30 0 30S46 38 46 74Z","#1d8c79")+r(-9,14,18,24,"#d99f76",8)+`<ellipse cx="0" cy="0" rx="23" ry="26" fill="#efb58b"/>`+pa("M-24 -2C-28 -34 28 -40 25 -2C18 -10 10 -17 -4 -16C-14 -15 -20 -10 -24 -2Z","#5b3423")+pa("M-22 6C-20 34 20 34 22 6C14 12 8 10 0 10S-14 12 -22 6Z","#5b3423")+ci(-8,-1,2.6,T)+ci(8,-1,2.6,T)+li("M-6 18Q0 14 6 18",W,2.6)+li("M-13 -10L-5 -8M13 -12L5 -9",T,2.4)
+}[q]);
+const papel=(x,y,rot=0,s=1,velho=0)=>g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`,pa("M-52 -70H30L52 -48V70H-52Z",velho?"#f1dfb4":W,`stroke="${T}" stroke-width="3.500" stroke-linejoin="round"`)+pa("M30 -70L52 -48H30Z",T)+tx(-6,-34,"LEI",24)+li("M-34 -14H34M-34 4H34M-34 22H34M-34 40H10",velho?"#c2a769":"#aeb4d3",5));
+const bloco=(x,y,w,s,c=W,n="",ap=0)=>`<g ${ap?'opacity=".6"':""}>`+r(x,y+5,w,50,T,12)+r(x,y,w,50,c,12,`stroke="${T}" stroke-width="3"`)+tx(x+w/2,y+33,s,21)+"</g>"+(n?tx(x+w/2,y+78,n,16):"");
+const etiq=(x,y)=>g(`translate(${x} ${y}) rotate(8)`,li("M-52 -4C-64 -14 -70 -8 -78 -2",T,3)+pa("M-52 -4L-36 -25H56V17H-36Z","#ff9f86",`stroke="${T}" stroke-width="3" stroke-linejoin="round"`)+ci(-38,-4,4,W)+tx(12,2,"saiu hoje",16));
+// desenhos grandes
+const capa=svg(360,300,ci(180,170,118,"#ffdc7d")+papel(164,124,-5,1.150)+etiq(290,112)+gente("ana",72,226,1)+gente("beto",300,226,1)+bloco(118,232,56,"lei")+bloco(182,232,72,"nova","#6fdcc3"));
+const cena=(notas=1)=>svg(360,372,papel(124,116,-4)+etiq(258,88)+bloco(14,250,46,"A",W,"",1)+bloco(68,250,70,"lei",W,"substantivo")+bloco(166,250,84,"nova","#6fdcc3","adjetivo")+bloco(268,250,78,"saiu.",W,"",1)+seta("M103 244C100 226 104 212 110 198")+seta("M208 244C222 214 250 176 262 124","z")+(notas?mao(50,222,"dá o nome")+mao(292,200,"diz como é","z"):""));
+const leis=svg(160,190,r(0,0,160,190,"#ffe7a8")+papel(62,104,-9,.92,1)+papel(92,98,5,.92,1)+g("translate(92 98) rotate(5)",r(-34,20,62,28,"#c98d2b",6)+tx(-3,41,"1950",19)));
+const rostoB=svg(160,190,r(0,0,160,190,"#ffe7a8")+gente("beto",80,96,1.3));
+const segs=(n,f)=>`<div class="seg">${Array.from({length:n},(_,i)=>`<i class="${i<f?"f":""}"></i>`).join("")}</div>`;
+const cab=(f,c="")=>`<div class="cab ${c}"><b>×</b>${segs(13,f)}<b>‹</b></div>`;
+const aba=k=>`<div class="aba">${k?"<span>Hoje</span><b>Meu edital</b>":"<b>Hoje</b><span>Meu edital</span>"}</div>`;
+const P="Português",S="Segurança da informação",D="Proteção de dados e ambiente digital",R="Redes e nuvem";
+const SEM=[["qua","Quem entra e o que pode",S,"seg_"],["hoje","Palavras: cada uma no seu papel",P,"por"],["sex","O que é dado pessoal",D,"dad"],["sáb","Peças e formatos de uma rede",R,"red"],["dom","O crachá de visitante",S,"seg_"],["seg","Orações que se ligam",P,"por"],["ter","Princípios da LGPD",D,"dad"]];
+const COR={[P]:"por",[S]:"seg_",[D]:"dad",[R]:"red"};
+const item=([d,n,m,c],i)=>`<div>${ic(m,c,i==1?"hoje":"")}<div class="t"><b>${n}</b><div class="p">${d} · ${m==D?"Proteção de dados":m}</div></div>${i==0?'<span class="ok">✓ feita</span>':""}</div>`;
+const mat=d=>`<div class="lin">${ic(d.nome,COR[d.nome]||"cinza")}<div class="t"><b>${d.nome}</b><div class="barra"><i style="width:${d.nome==S?100/16*NS:0}%"></i></div></div><span class="p">${d.nome==S?NS:0} de ${d.itens.length}</span></div>`;
+const NS=1;
+const frase=(m)=>`<p class="g" style="font-size:23px;line-height:1.35">As leis <mark style="background:var(--dad);border-radius:6px;padding:0 5px;color:inherit">antigas</mark> confundiram Beto.</p>`;
+const perg=(a="",b="")=>`${cab(3,"")}<div class="folha" style="padding-top:6px;gap:16px;flex:none"><p class="g">“Antigas” fala de quem?</p><div class="por" style="border-radius:20px;padding:18px">${frase()}</div><div class="par"><div class="op foto ${a}">${leis}<span>leis${a=="certa"?" ✓":""}</span></div><div class="op foto ${b}">${rostoB}<span>Beto${b=="errada"?" ✗":""}</span></div></div></div>`;
+const CEL=[
+["1. Hoje","Abre na aula do dia, com o desenho dela. Um botão só.",`<div class="palco por"><div style="display:flex;justify-content:space-between;padding:18px 20px 0"><b>Quinta, 31 de dezembro</b><span>faltam 108 dias</span></div><div style="padding:0 26px">${capa}</div></div><div class="folha" style="gap:8px"><p class="p">Português · 10 passos e 3 questões reais</p><p class="g">Palavras: cada uma no seu papel</p><div class="bt" style="margin:8px 0 14px">Começar aula</div><b>Sua semana</b><div class="trilha">${SEM.slice(0,4).map(item).join("")}</div></div>${aba(0)}`],
+["2. Abertura da aula","Diz o que é, para que serve e o que precisa saber, sem três caixas coloridas iguais.",`<div class="palco por">${cab(0)}<div style="padding:0 34px 6px">${capa}</div></div><div class="folha" style="gap:14px"><p class="g">O que são classes de palavras?</p><p>São os tipos de palavra. Cada tipo faz um trabalho na frase.</p><p><b>Para que serve</b><br>A prova pergunta o tipo de uma palavra. Também ajuda na vírgula.</p><p><b>Precisa saber antes</b><br>Nada. Este é o começo.</p><div class="bt">Ver a primeira</div></div>`],
+["3. Explicação","O desenho vira o centro da tela, e a cor é a da matéria.",`<div class="palco por">${cab(1)}<div style="padding:6px 6px 14px">${cena()}</div></div><div class="folha"><p class="g">Uma dá o nome, a outra diz como é</p><p><b>Lei</b> dá nome a algo: é substantivo.<br><b>Nova</b> diz como a lei é: é adjetivo.</p><div class="bt">Agora eu tento</div></div>`],
+["4. Pergunta","Quando dá para mostrar, a resposta é figura, não só texto.",perg()+`<p style="margin-top:auto;padding:14px 20px 26px;text-align:center;color:var(--azul)">Não sei, me explique</p>`],
+["5. Acertou","A explicação sobe do rodapé, junto do botão.",perg("certa","")+`<div class="fundo sim"><p class="g">✓ Isso mesmo</p><p>O que é antigo ali? As <b>leis</b>. As duas palavras estão no plural, juntas.</p><div class="bt">Continuar</div></div>`],
+["6. Errou","Mesmo lugar, outra cor, outro símbolo. Explica e segue.",perg("certa","errada")+`<div class="fundo nao"><p class="g">✗ Ainda não</p><p>Pergunte: o que é antigo ali? As <b>leis</b>. Se fosse Beto, seria “antigo”.</p><p class="p" style="color:inherit">Volta no fim da aula, para fixar.</p><div class="bt">Continuar</div></div>`],
+["7. Questão real","Muda de cara: aqui é prova. O trecho vem marcado.",`${cab(11)}<div class="folha" style="padding-top:6px;gap:16px"><span class="selo">Questão real · Pref. Cachoeiro 2024</span><p class="b" style="font-size:21px;line-height:1.45">No terceiro período, a palavra “notáveis”, que caracteriza o substantivo “cidadãos”, é classificada como adjetivo.</p><div class="cita"><p class="p">No texto da prova</p><p>“até eventos da sociedade: nascimentos, casamentos e óbitos de cidadãos <mark>notáveis</mark>.”</p></div><div style="margin-top:auto;display:grid;gap:12px"><div class="par"><div class="op" style="text-align:center;padding:20px">Certo</div><div class="op" style="text-align:center;padding:20px">Errado</div></div><p style="color:var(--azul);text-align:center;padding:8px">Não sei, me explique</p></div></div>`],
+["8. Fim da aula","Mostra o que você aprendeu, com a figura da aula, e o que vem amanhã.",`<div class="palco dad" style="padding:26px 34px 0"><p class="g" style="text-align:center;margin-bottom:6px">Aula concluída</p>${capa}</div><div class="folha" style="gap:14px"><p class="b">Agora você reconhece</p><div style="display:flex;flex-wrap:wrap;gap:8px">${["substantivo","adjetivo","verbo","advérbio","artigo","mais 5"].map(x=>`<span style="background:#eef0f9;border-radius:10px;padding:5px 11px">${x}</span>`).join("")}</div><p>Acertou <b>5 de 6</b> de primeira. Reviu 1 no fim.</p><div class="lin">${ic(P,"por")}<div class="t"><b>Amanhã</b><br><span class="p">3 questões sobre isto e a aula de dados</span></div></div><div class="bt">Terminar por hoje</div><p style="text-align:center;color:var(--azul)">Fazer mais uma aula</p></div>`]
+];
+const PC=[
+["Hoje","Aula à esquerda, prova à direita, semana embaixo. A tela inteira trabalha.",`<div class="top"><b class="med">Estudo ANPD · TI</b><span class="a">Hoje</span><span>Meu edital</span><span class="d">Quinta, 31 de dezembro</span></div><div style="display:grid;grid-template-columns:1fr 360px;gap:40px;padding:36px 56px 34px"><div class="por" style="border-radius:32px;display:grid;grid-template-columns:1fr 500px;align-items:center;padding:20px 20px 0 48px;overflow:hidden"><div style="display:grid;gap:16px;justify-items:start;padding-bottom:20px"><span>Português · 10 passos e 3 questões reais</span><p class="g">Palavras: cada uma no seu papel</p><div class="bt med" style="padding:17px 40px">Começar aula</div></div><div style="align-self:end;line-height:0">${capa}</div></div><div style="display:flex;flex-direction:column;gap:20px"><div><p class="g" style="font-size:72px">108</p><p class="med">dias até a prova, em 18 de abril</p></div><div><b>1 de 223 assuntos</b><div class="barra" style="height:12px"><i style="width:1%"></i></div></div><b>Por onde você começou</b>${EDITAL.filter(d=>d.fase==1).map(mat).join("")}</div></div><div style="padding:0 56px"><b class="med" style="display:block;margin-bottom:20px">Sua semana</b><div class="sem">${SEM.map(([d,n,m,c],i)=>`<div>${ic(m,c,i==1?"hoje":"")}<b>${n}</b><div class="p">${i==0?'<span style="color:#0a6f5f;font-weight:700">✓ feita</span>':d}</div></div>`).join("")}</div></div>`],
+["Explicação","O desenho ocupa dois terços. O texto e o botão ficam juntos, ao lado.",`<div style="display:grid;grid-template-columns:940px 1fr;flex:1"><div class="por" style="display:grid;place-items:center"><div style="width:760px">${cena()}</div></div><div style="display:flex;flex-direction:column;padding:26px 44px 52px"><div class="cab" style="padding:0">${`<b>×</b>${segs(13,1)}<b>‹</b>`}</div><div style="margin:auto 0;display:grid;gap:22px"><span class="p" style="font-size:17px">Português · Palavras</span><p class="g" style="font-size:42px">Uma dá o nome, a outra diz como é</p><p class="med"><b>Lei</b> dá nome a algo: é substantivo.</p><p class="med"><b>Nova</b> diz como a lei é: é adjetivo.</p></div><div class="bt med">Agora eu tento</div></div></div>`],
+["Meu edital","As 15 matérias em uma tela. As que têm cor são as da fase de agora.",`<div class="top"><b class="med">Estudo ANPD · TI</b><span>Hoje</span><span class="a">Meu edital</span><span class="d">faltam 108 dias</span></div><div style="padding:20px 56px;display:grid;gap:12px"><div style="display:flex;align-items:end;gap:44px"><p class="g">1 de 223 assuntos</p><div style="flex:1;padding-bottom:10px"><div class="barra" style="height:14px"><i style="width:1%"></i></div></div></div>${[["básica","Básicas: 50 questões"],["TI","De TI: 70 questões"]].map(([k,t])=>`<b class="med" style="margin-top:8px">${t}</b><div class="gr">${EDITAL.filter(d=>d.grupo==k).map(d=>`<div style="border:1px solid var(--linha);border-radius:20px;padding:9px 16px">${mat(d)}</div>`).join("")}</div>`).join("")}</div>`]
+];
+const fig=(k,[a,b,h])=>`<figure class="${k}"><figcaption><b>${a}</b><span>${b}</span></figcaption><div class="cx"><div class="tela">${h}</div></div></figure>`;
+cel.innerHTML=CEL.map(x=>fig("",x)).join("");pc.innerHTML=PC.map(x=>fig("pc",x)).join("");
+const aj=()=>document.querySelectorAll(".tela").forEach(t=>{const W=t.closest(".pc")?1440:360;t.style.zoom=Math.min(1,(t.parentNode.clientWidth-20)/(W-0));t.parentNode.style.padding="10px"});
+document.querySelectorAll(".cx").forEach(x=>x.style.padding="10px");aj();requestAnimationFrame(aj);addEventListener("resize",aj);
+</script></body></html>

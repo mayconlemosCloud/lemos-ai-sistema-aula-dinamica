@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Abrindo seu estudo</title><p style="font:18px sans-serif;padding:24px">Abrindo seu estudo…</p>
+<script>
+/* Aberta como arquivo (pelo abrir.py): enxerga o que as páginas antigas guardaram no navegador e leva para o servidor.
+   A chave vem em #passar=chave e prova que quem está mandando não é outro site. */
+const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const d = { aulas: ler("anpd-aulas") || {}, edital: ler("anpd-edital") || {}, eventos: ler("anpd-fila") || [] }, txt = JSON.stringify(d);
+const chave = location.hash.startsWith("#passar=") ? location.hash.split("=")[1] : "";
+const novo = chave && localStorage.getItem("anpd-passado") !== txt;   // só leva se mudou desde a última vez
+if (novo) localStorage.setItem("anpd-passado", txt);
+location.replace("http://127.0.0.1:8791/receber" + (novo ? "#" + chave + "|" + encodeURIComponent(txt) : ""));
+</script>

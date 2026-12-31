@@ -1,0 +1,467 @@
+/* Quadro, setas e cores das frases. */
+body:where([data-screen="lesson"]) {
+  color-scheme: light;
+  --mesa: #dfe4f2;
+  --fundo: #eef2fb;
+  --papel: #fff;
+  --tinta: #1a1f45;
+  --suave: #535a80;
+  --linha: #cfd6ea;
+  --azul: #3142c9;
+  --azul2: #222f9c;
+  --nome: #ffd04a;
+  --como: #8fe0d0;
+  --acao: #c3ccff;
+  --vira: #ff7a59;
+  --giz: #c2371a;
+  --mao: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+:where([data-screen="lesson"]) *,
+body:where([data-screen="lesson"]) {
+  box-sizing: border-box;
+}
+body:where([data-screen="lesson"]) {
+  margin: 0;
+  background: var(--mesa);
+  color: var(--tinta);
+  font:
+    16px/1.5 "Segoe UI Variable Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  padding: 36px clamp(16px, 3vw, 48px) 70px;
+}
+:where([data-screen="lesson"]) h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0;
+}
+:where([data-screen="lesson"]) h2 {
+  font-size: 23px;
+  margin: 54px 0 2px;
+  line-height: 1.25;
+}
+:where([data-screen="lesson"]) p {
+  margin: 0;
+}
+:where([data-screen="lesson"]) .sub {
+  color: var(--suave);
+  max-width: 70ch;
+  margin-top: 6px;
+}
+:where([data-screen="lesson"]) .fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px 26px;
+  margin-top: 20px;
+}
+:where([data-screen="lesson"]) figure {
+  margin: 0;
+  width: min(362px, 100%);
+}
+:where([data-screen="lesson"]) figcaption {
+  min-height: 76px;
+  margin-bottom: 10px;
+}
+:where([data-screen="lesson"]) figcaption b {
+  display: block;
+  font-size: 17px;
+}
+:where([data-screen="lesson"]) figcaption span {
+  color: var(--suave);
+  font-size: 15px;
+  display: block;
+  line-height: 1.4;
+}
+:where([data-screen="lesson"]) .tela {
+  background: var(--fundo);
+  border: 9px solid var(--tinta);
+  border-radius: 38px;
+  height: 630px;
+  padding: 20px 17px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  position: relative;
+}
+:where([data-screen="lesson"]) .topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--suave);
+}
+:where([data-screen="lesson"]) .topo i {
+  flex: 1;
+  height: 10px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--nome) var(--p), var(--linha) var(--p));
+}
+:where([data-screen="lesson"]) .topo b {
+  font-size: 21px;
+  color: var(--tinta);
+  font-weight: 400;
+}
+:where([data-screen="lesson"]) .tit {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+:where([data-screen="lesson"]) .quadro {
+  background: var(--papel);
+  border-radius: 20px;
+  border: 1px solid var(--linha);
+  padding: 16px 8px;
+}
+:where([data-screen="lesson"]) .fr {
+  position: relative;
+  font-size: 18.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  padding: 74px 0 12px;
+  line-height: 1.5;
+}
+:where([data-screen="lesson"]) .fr.baixa {
+  padding: 12px 0 74px;
+}
+:where([data-screen="lesson"]) .fr.solta {
+  padding: 8px 0 0;
+}
+:where([data-screen="lesson"]) .fr.dois {
+  padding: 60px 0 60px;
+}
+:where([data-screen="lesson"]) .fr.linha2 {
+  line-height: 3.1;
+  padding: 20px 0 0;
+}
+:where([data-screen="lesson"]) .fr span {
+  padding: 3px 3px;
+  border-radius: 7px;
+}
+:where([data-screen="lesson"]) .fr .ap {
+  opacity: 0.32;
+}
+:where([data-screen="lesson"]) .n {
+  background: var(--nome);
+}
+:where([data-screen="lesson"]) .c {
+  background: var(--como);
+}
+:where([data-screen="lesson"]) .a {
+  background: var(--acao);
+}
+:where([data-screen="lesson"]) .v {
+  background: #ffd9ce;
+}
+:where([data-screen="lesson"]) .fr svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+:where([data-screen="lesson"]) .seta {
+  fill: none;
+  stroke: var(--giz);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where([data-screen="lesson"]) .seta.azul {
+  stroke: var(--azul);
+}
+:where([data-screen="lesson"]) .seta.duv {
+  stroke-dasharray: 2 9;
+}
+:where([data-screen="lesson"]) .mao {
+  font-family: var(--mao);
+  font-weight: 700;
+  fill: var(--giz);
+  color: var(--giz);
+  font-size: 16px;
+}
+:where([data-screen="lesson"]) .mao.azul {
+  fill: var(--azul);
+  color: var(--azul);
+}
+:where([data-screen="lesson"]) .fala {
+  font-size: 17px;
+}
+:where([data-screen="lesson"]) .fala b {
+  font-weight: 700;
+}
+:where([data-screen="lesson"]) .bt {
+  margin-top: auto;
+  background: var(--azul);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 15px;
+  padding: 14px;
+  box-shadow: 0 4px 0 var(--azul2);
+  font-size: 17px;
+}
+:where([data-screen="lesson"]) .resp {
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+:where([data-screen="lesson"]) .resp b {
+  display: block;
+}
+:where([data-screen="lesson"]) .nao {
+  background: #ffe4dc;
+}
+:where([data-screen="lesson"]) .sim {
+  background: #d5f1eb;
+}
+:where([data-screen="lesson"]) .selo {
+  align-self: flex-start;
+  background: var(--nome);
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+:where([data-screen="lesson"]) .par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+:where([data-screen="lesson"]) .par div {
+  background: var(--papel);
+  border-radius: 14px;
+  padding: 12px;
+}
+:where([data-screen="lesson"]) table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+}
+:where([data-screen="lesson"]) td,
+:where([data-screen="lesson"]) th {
+  padding: 8px 6px;
+  border-top: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+:where([data-screen="lesson"]) tr:first-child > * {
+  border: 0;
+  font-size: 17px;
+}
+:where([data-screen="lesson"]) .lei {
+  font-size: 18px;
+  line-height: 2.05;
+}
+:where([data-screen="lesson"]) .lei span {
+  border-radius: 6px;
+  padding: 2px 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:where([data-screen="lesson"]) .leg {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  font-size: 15px;
+  align-items: center;
+}
+:where([data-screen="lesson"]) .leg b {
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+:where([data-screen="lesson"]) .tela svg.d {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:where([data-screen="lesson"]) svg.d text {
+  font-family: inherit;
+  font-size: 15px;
+  fill: var(--tinta);
+  font-weight: 600;
+}
+:where([data-screen="lesson"]) svg.d text.mao {
+  font-family: var(--mao);
+  fill: var(--giz);
+  font-size: 15px;
+}
+:where([data-screen="lesson"]) svg.d text.azul {
+  fill: var(--azul);
+}
+:where([data-screen="lesson"]) .pc {
+  width: min(1130px, 100%);
+}
+:where([data-screen="lesson"]) .pc .tela {
+  height: auto;
+  min-height: 520px;
+  border-radius: 20px;
+  padding: 26px 34px;
+}
+:where([data-screen="lesson"]) .pc .duas {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 26px;
+  flex: 1;
+}
+:where([data-screen="lesson"]) .pc .fr {
+  font-size: 33px;
+  padding: 110px 0 16px;
+}
+:where([data-screen="lesson"]) .pc .mao {
+  font-size: 21px;
+}
+:where([data-screen="lesson"]) .pc .col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+:where([data-screen="lesson"]) .fontes {
+  font-size: 15px;
+  max-width: 80ch;
+}
+:where([data-screen="lesson"]) .fontes li {
+  margin: 6px 0;
+}
+:where([data-screen="lesson"]) a {
+  color: var(--azul);
+}
+:where([data-screen="lesson"]) .move .fr svg .seta {
+  stroke-dasharray: 100;
+  animation: risca 7s infinite;
+}
+:where([data-screen="lesson"]) .move .fr .mao {
+  animation: surge 7s infinite;
+}
+:where([data-screen="lesson"]) .move .q1 {
+  animation: um 7s infinite;
+}
+:where([data-screen="lesson"]) .move .q2 {
+  animation: dois 7s infinite;
+}
+:where([data-screen="lesson"]) .move .so {
+  animation: apaga 7s infinite;
+}
+@keyframes risca {
+  0%,
+  27% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+    marker-end: none;
+  }
+  28% {
+    opacity: 1;
+    stroke-dashoffset: 100;
+    marker-end: none;
+  }
+  45% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    marker-end: none;
+  }
+  46%,
+  96% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    marker-end: url(#pt);
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    marker-end: none;
+  }
+}
+@keyframes surge {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  52%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes um {
+  0%,
+  10% {
+    background: transparent;
+  }
+  16%,
+  96% {
+    background: var(--como);
+  }
+  100% {
+    background: transparent;
+  }
+}
+@keyframes dois {
+  0%,
+  44% {
+    background: transparent;
+  }
+  50%,
+  96% {
+    background: var(--nome);
+  }
+  100% {
+    background: transparent;
+  }
+}
+@keyframes apaga {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  24%,
+  94% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-screen="lesson"]) .move * {
+    animation: none !important;
+  }
+  :where([data-screen="lesson"]) .move .fr svg .seta {
+    stroke-dasharray: none;
+  }
+  :where([data-screen="lesson"]) .move .q1 {
+    background: var(--como);
+  }
+  :where([data-screen="lesson"]) .move .q2 {
+    background: var(--nome);
+  }
+}
+@media (max-width: 400px) {
+  :where([data-screen="lesson"]) .fr {
+    font-size: 15.5px;
+  }
+  :where([data-screen="lesson"]) .tela {
+    height: auto;
+    min-height: 630px;
+    padding: 20px 12px 16px;
+  }
+}
+@media (max-width: 800px) {
+  :where([data-screen="lesson"]) .pc .tela {
+    padding: 20px 14px;
+  }
+  :where([data-screen="lesson"]) .pc .duas {
+    grid-template-columns: 1fr;
+  }
+  :where([data-screen="lesson"]) .pc .fr {
+    font-size: min(18.5px, 4.3vw);
+    padding-top: 74px;
+  }
+  :where([data-screen="lesson"]) .pc .mao {
+    font-size: 16px;
+  }
+}

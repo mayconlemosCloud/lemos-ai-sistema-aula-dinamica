@@ -1,0 +1,45 @@
+/* Vale em todas as telas: fontes locais e o texto dos desenhos (.cena). */
+:root {
+  color-scheme: light;
+}
+@font-face {
+  font-family: Titulo;
+  src: url(../fonts/bricolage800.woff2);
+  font-weight: 800;
+}
+@font-face {
+  font-family: Texto;
+  src: url(../fonts/figtree400.woff2);
+  font-weight: 400;
+}
+@font-face {
+  font-family: Texto;
+  src: url(../fonts/figtree700.woff2);
+  font-weight: 700;
+}
+.cena text {
+  font-family: Texto, sans-serif;
+  font-weight: 700;
+  fill: var(--tinta);
+}
+.cena .m {
+  font-family: var(--mao);
+  font-size: 16px;
+  fill: #8a1c05;
+}
+.cena .mz {
+  fill: var(--azul2);
+}
+.cena .leve {
+  font-weight: 400;
+}
+.cena .s {
+  fill: none;
+  stroke: #8a1c05;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cena .z {
+  stroke: var(--azul2);
+}

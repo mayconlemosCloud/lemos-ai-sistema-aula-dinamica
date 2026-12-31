@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pergunta com situação</title>
+<link rel="stylesheet" href="css/telas.css">
+<style>
+body{padding:0;background:var(--fundo);font-size:18px}
+main{max-width:480px;min-height:100vh;min-height:100dvh;margin:auto;padding:14px 16px 0;display:flex;flex-direction:column}
+.cab{display:flex;align-items:center;gap:12px;height:44px}.cab a,.cab button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:12px;color:var(--tinta);font-size:26px;text-decoration:none;cursor:pointer;flex:none}.cab button[hidden]{display:grid;visibility:hidden}
+.cab i{flex:1;height:12px;border-radius:9px;background:var(--linha);overflow:hidden}
+#passo{flex:1;padding:12px 0 24px;display:flex;flex-direction:column;gap:16px}h1{font-size:25px;outline:0}.quadro{padding:16px 10px}.quadro svg.d{display:block;max-width:400px;margin:auto}.txt{font-size:18px;line-height:1.55}
+.selo{font-size:16px}.item{font-size:19px;font-weight:600;line-height:1.5;margin:0}.trecho{border-left:4px solid var(--linha);padding:2px 0 2px 14px;font-size:17px;line-height:1.5}.trecho b{display:block;font-size:14px;color:var(--suave)}.frase{font-size:20px;font-weight:600;line-height:1.5;text-align:center;padding:6px}.frase mark{background:var(--nome);color:inherit;border-radius:5px;padding:1px 3px}.arte p.mao{text-align:center}
+.fontes{font-size:16px}.fontes summary{min-height:44px;display:flex;align-items:center;color:var(--azul);font-weight:600;cursor:pointer}.fontes a{color:var(--azul);display:inline-block;padding:7px 0}.fontes ul{margin:0;padding-left:20px}.fontes p{color:var(--suave);margin-top:8px}
+.obs{color:var(--suave);font-size:16px}
+.op{display:grid;gap:10px}.op button{font:inherit;font-weight:700;color:inherit;text-align:left;min-height:56px;padding:12px 16px;border-radius:15px;border:2px solid #aab3d0;background:var(--papel);cursor:pointer}.op.cod2 button{font-family:Consolas,monospace}
+.op .certa{background:#d5f1eb;border-color:#0a7a68}.op .certa::after{content:" ✓"}.op .errada{background:#ffe4dc;border-color:var(--giz)}.op .errada::after{content:" ✗"}.op button:disabled{cursor:default;color:inherit}.op button:disabled:not(.certa,.errada){opacity:.5}
+.naosei{font:inherit;color:var(--azul);background:none;border:0;text-decoration:underline;min-height:44px;cursor:pointer;align-self:flex-start;padding:0 4px}
+.resp{font-size:18px;outline:0}.resp b{display:inline}.resp b:first-child{display:block;font-size:20px}
+.pe{position:sticky;bottom:0;background:linear-gradient(transparent,var(--fundo) 14px);padding:20px 0 18px}.pe button,.fim a,.fim button{width:100%;font:inherit;font-weight:700;border:0;border-radius:16px;padding:16px;background:var(--azul);color:#fff;box-shadow:0 4px 0 var(--azul2);cursor:pointer;text-align:center;text-decoration:none;display:block}
+.fim{display:flex;flex-direction:column;gap:14px}.fim .leve{background:var(--papel);color:var(--azul);box-shadow:none;border:2px solid var(--linha)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}h1:focus-visible,.resp:focus-visible{outline:0}
+.cod{background:#171b38;color:#e8ebff;border-radius:14px;padding:12px 8px;font:600 min(16px,4.15vw)/1.75 Consolas,"Cascadia Mono",monospace;white-space:pre;overflow-x:auto;margin-top:12px}.cod:first-child,.cod.url{margin-top:0}.cod span{display:block;padding:0 8px;border-radius:7px}.cod .on{background:#3142c9}.cod i{color:#ffd04a;font-style:normal}.cod u{color:#8fe0d0;text-decoration:none}.cod.url{white-space:normal;overflow-wrap:anywhere;padding:12px 16px}
+.cod em{font-style:normal;opacity:.45;background:linear-gradient(#ff7a59,#ff7a59) no-repeat 0 55%/100% 3px;animation:golpe 3s .8s both}.cracha{animation:cracha 5s infinite ease-in-out}
+/* o desenho aparece peça por peça, na ordem da explicação */
+svg.d>*:not(.cracha){animation:surge .4s both;animation-delay:calc(var(--i,0)*var(--v,90ms))}
+@keyframes surge{from{opacity:0}}@keyframes golpe{0%{background-size:0 3px;opacity:1}100%{background-size:100% 3px;opacity:.45}}@keyframes cracha{0%,20%{transform:translateX(0)}60%,96%{transform:translateX(166px)}100%{transform:translateX(0)}}
+@media(hover:hover){.op button:not(:disabled):hover{border-color:var(--azul)}}
+@media(min-width:900px){main{min-height:0;padding-top:4vh}#passo{flex:none;max-width:600px;width:100%;margin:auto}#passo+.pe{max-width:600px;margin:auto}}
+@media(prefers-reduced-motion:reduce){svg.d>*,.cod em,.cracha{animation:none!important}.cracha{transform:translateX(83px)}}
+</style>
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body class="novo temcena" style="--cor:var(--dad)">
+<main>
+<div class="cab"><a href="#" aria-label="Sair">×</a><i id="barra"></i><button id="volta" aria-label="Voltar" hidden>‹</button></div>
+<div id="passo"></div>
+<div class="pe" id="pe"></div>
+</main>
+<script src="js/telas.js"></script>
+<script src="js/desenho.js"></script>
+<script src="js/cenas.js"></script>
+<script>
+"use strict";
+{
+/* Mockup de uma pergunta só: a situação vem antes, em cenas. Não grava nada no progresso. */
+document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${PONTA}${PONTAS}</svg>`);
+const $ = i => document.getElementById(i), D = CENAS.bases.historia; let i = 0;
+const P = [
+ { t: "Imagine o Beto no ônibus", txt: "Amanhã é aniversário da filha dele, e falta o bolo. Pelo celular, ele abre o site da <b>Padaria da Ana</b> para escolher um.", bt: "E o que aparece?" },
+ { t: "Junto com os bolos, um aviso", txt: "O aviso fica no pé da página: se ele continuar no site, a padaria entende que ele aceitou o uso dos <b>dados dele para tudo</b>. Não há botão para responder.", bt: "E o que o Beto faz?" },
+ { t: "Beto deu consentimento?", txt: "Ele rolou a página, escolheu o bolo e pagou. Um mês depois, chega no e-mail dele a propaganda de <b>uma loja que ele não conhece</b>. A padaria explica: “Você continuou no site, então aceitou.”", op: ["Sim, deu", "Não deu"], ok: 1,
+   sim: "Beto só queria <b>comprar um bolo</b>. Rolar a página não mostra que ele concordou, e a padaria nem sabe se ele leu. Falta um sim <b>inequívoco</b>, sem dúvida. E “para tudo” não diz <b>para quê</b>: a lei anula autorização assim.",
+   nao: "Parece que sim, porque ele continuou. Mas ele só queria <b>comprar um bolo</b>, e a padaria nem sabe se ele leu. Falta um sim <b>inequívoco</b>, sem dúvida. E “para tudo” não diz <b>para quê</b>: a lei anula autorização assim.", bt: "Como seria o certo?" },
+ { t: "Agora, sim, ela perguntou", txt: "O aviso novo diz <b>para quê</b> e deixa o Beto <b>escolher</b>. Se ele tocar em “Quero”, a padaria tem um sim claro. E só para isso: ofertas de bolo, no e-mail.", bt: "Ver de novo" }];
+const anima = () => document.querySelectorAll(".palco svg.cena").forEach(s => [...s.children].forEach((e, k) => e.style.setProperty("--i", k)));
+const botao = (t, fn) => { $("pe").innerHTML = `<button>${t}</button>`; $("pe").firstChild.onclick = fn; };
+const ir = k => { i = k; mostrar(); };
+function mostrar() {
+  const p = P[i]; document.body.className = "novo " + (p.op ? "pergunta" : "temcena"); $("volta").hidden = !i; $("pe").className = "pe"; $("pe").innerHTML = "";
+  $("barra").innerHTML = P.map((_, k) => `<s class="${k <= i ? "f" : ""}"></s>`).join("");
+  $("passo").innerHTML = `<div class="palco">${D[i]}</div><div class="folha"><h1 tabindex="-1">${p.t}</h1><p class="txt">${p.txt}</p>${p.op ? `<div class="op">${p.op.map(o => `<button>${o}</button>`).join("")}</div><button class="naosei">Não sei ainda</button>` : ""}</div>`;
+  if (!p.op) botao(p.bt, () => ir((i + 1) % P.length));
+  else { const bs = [...document.querySelectorAll(".op button")], ns = document.querySelector(".naosei"), resp = k => {
+    const c = k === p.ok; bs.forEach((b, j) => { b.disabled = true; b.className = j === p.ok ? "certa" : j === k ? "errada" : ""; }); ns.remove();
+    botao(p.bt, () => ir(i + 1)); $("pe").className = "pe " + (c ? "sim" : "nao");
+    $("pe").insertAdjacentHTML("afterbegin", `<div class="resp" tabindex="-1"><b>${c ? "✓ Isso mesmo" : k < 0 ? "Sem problema, olha só" : "✗ Ainda não"}</b>${c ? p.sim : k < 0 ? p.sim : p.nao}</div>`);
+    document.querySelector(".resp").focus({ preventScroll: true }); $("pe").scrollIntoView({ block: "nearest" }); };
+    bs.forEach((b, k) => b.onclick = () => resp(k)); ns.onclick = () => resp(-1); }
+  anima(); scrollTo(0, 0);
+}
+$("volta").onclick = () => ir(i - 1);
+mostrar();
+}
+</script>
+</body>
+</html>

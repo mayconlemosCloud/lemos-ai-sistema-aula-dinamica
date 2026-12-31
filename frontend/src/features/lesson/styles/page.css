@@ -1,0 +1,348 @@
+/* A página da aula. */
+body:where([data-screen="lesson"]) {
+  padding: 0;
+  background: var(--fundo);
+  font-size: 18px;
+}
+:where([data-screen="lesson"]) main {
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 14px 16px 0;
+  display: flex;
+  flex-direction: column;
+}
+:where([data-screen="lesson"]) .cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+}
+:where([data-screen="lesson"]) .cab a,
+:where([data-screen="lesson"]) .cab button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: 12px;
+  color: var(--tinta);
+  font-size: 26px;
+  text-decoration: none;
+  cursor: pointer;
+  flex: none;
+}
+:where([data-screen="lesson"]) .cab button[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+:where([data-screen="lesson"]) .cab i {
+  flex: 1;
+  height: 12px;
+  border-radius: 9px;
+  background: var(--linha);
+  overflow: hidden;
+}
+:where([data-screen="lesson"]) #passo {
+  flex: 1;
+  padding: 12px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+:where([data-screen="lesson"]) h1 {
+  font-size: 25px;
+  outline: 0;
+}
+:where([data-screen="lesson"]) .quadro {
+  padding: 16px 10px;
+}
+:where([data-screen="lesson"]) .quadro svg.d {
+  display: block;
+  max-width: 400px;
+  margin: auto;
+}
+:where([data-screen="lesson"]) .txt {
+  font-size: 18px;
+  line-height: 1.55;
+}
+:where([data-screen="lesson"]) .selo {
+  font-size: 16px;
+}
+:where([data-screen="lesson"]) .item {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+:where([data-screen="lesson"]) .trecho {
+  border-left: 4px solid var(--linha);
+  padding: 2px 0 2px 14px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+:where([data-screen="lesson"]) .trecho b {
+  display: block;
+  font-size: 14px;
+  color: var(--suave);
+}
+:where([data-screen="lesson"]) .frase {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  padding: 6px;
+}
+:where([data-screen="lesson"]) .frase mark {
+  background: var(--nome);
+  color: inherit;
+  border-radius: 5px;
+  padding: 1px 3px;
+}
+:where([data-screen="lesson"]) .arte p.mao {
+  text-align: center;
+}
+:where([data-screen="lesson"]) .fontes {
+  font-size: 16px;
+}
+:where([data-screen="lesson"]) .fontes summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--azul);
+  font-weight: 600;
+  cursor: pointer;
+}
+:where([data-screen="lesson"]) .fontes a {
+  color: var(--azul);
+  display: inline-block;
+  padding: 7px 0;
+}
+:where([data-screen="lesson"]) .fontes ul {
+  margin: 0;
+  padding-left: 20px;
+}
+:where([data-screen="lesson"]) .fontes p {
+  color: var(--suave);
+  margin-top: 8px;
+}
+:where([data-screen="lesson"]) .obs {
+  color: var(--suave);
+  font-size: 16px;
+}
+:where([data-screen="lesson"]) .op {
+  display: grid;
+  gap: 10px;
+}
+:where([data-screen="lesson"]) .op button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-align: left;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: 15px;
+  border: 2px solid #aab3d0;
+  background: var(--papel);
+  cursor: pointer;
+}
+:where([data-screen="lesson"]) .op.cod2 button {
+  font-family: Consolas, monospace;
+}
+:where([data-screen="lesson"]) .op .certa {
+  background: #d5f1eb;
+  border-color: #0a7a68;
+}
+:where([data-screen="lesson"]) .op .certa::after {
+  content: " ✓";
+}
+:where([data-screen="lesson"]) .op .errada {
+  background: #ffe4dc;
+  border-color: var(--giz);
+}
+:where([data-screen="lesson"]) .op .errada::after {
+  content: " ✗";
+}
+:where([data-screen="lesson"]) .op button:disabled {
+  cursor: default;
+  color: inherit;
+}
+:where([data-screen="lesson"]) .op button:disabled:not(.certa, .errada) {
+  opacity: 0.5;
+}
+:where([data-screen="lesson"]) .naosei {
+  font: inherit;
+  color: var(--azul);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  min-height: 44px;
+  cursor: pointer;
+  align-self: flex-start;
+  padding: 0 4px;
+}
+:where([data-screen="lesson"]) .resp {
+  font-size: 18px;
+  outline: 0;
+}
+:where([data-screen="lesson"]) .resp b {
+  display: inline;
+}
+:where([data-screen="lesson"]) .resp b:first-child {
+  display: block;
+  font-size: 20px;
+}
+:where([data-screen="lesson"]) .pe {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(transparent, var(--fundo) 14px);
+  padding: 20px 0 18px;
+}
+:where([data-screen="lesson"]) .pe button,
+:where([data-screen="lesson"]) .fim a,
+:where([data-screen="lesson"]) .fim button {
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--azul2);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+:where([data-screen="lesson"]) .fim {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+:where([data-screen="lesson"]) .fim .leve {
+  background: var(--papel);
+  color: var(--azul);
+  box-shadow: none;
+  border: 2px solid var(--linha);
+}
+:where([data-screen="lesson"]) :focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+:where([data-screen="lesson"]) h1:focus-visible,
+:where([data-screen="lesson"]) .resp:focus-visible {
+  outline: 0;
+}
+:where([data-screen="lesson"]) .cod {
+  background: #171b38;
+  color: #e8ebff;
+  border-radius: 14px;
+  padding: 12px 8px;
+  font:
+    600 min(16px, 4.15vw)/1.75 Consolas,
+    "Cascadia Mono",
+    monospace;
+  white-space: pre;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+:where([data-screen="lesson"]) .cod:first-child,
+:where([data-screen="lesson"]) .cod.url {
+  margin-top: 0;
+}
+:where([data-screen="lesson"]) .cod span {
+  display: block;
+  padding: 0 8px;
+  border-radius: 7px;
+}
+:where([data-screen="lesson"]) .cod .on {
+  background: #3142c9;
+}
+:where([data-screen="lesson"]) .cod i {
+  color: #ffd04a;
+  font-style: normal;
+}
+:where([data-screen="lesson"]) .cod u {
+  color: #8fe0d0;
+  text-decoration: none;
+}
+:where([data-screen="lesson"]) .cod.url {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 12px 16px;
+}
+:where([data-screen="lesson"]) .cod em {
+  font-style: normal;
+  opacity: 0.45;
+  background: linear-gradient(#ff7a59, #ff7a59) no-repeat 0 55%/100% 3px;
+  animation: golpe 3s 0.8s both;
+}
+:where([data-screen="lesson"]) .cracha {
+  animation: cracha 5s infinite ease-in-out;
+}
+:where([data-screen="lesson"]) svg.d > *:not(.cracha) {
+  animation: surge 0.4s both;
+  animation-delay: calc(var(--i, 0) * var(--v, 90ms));
+}
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes golpe {
+  0% {
+    background-size: 0 3px;
+    opacity: 1;
+  }
+  100% {
+    background-size: 100% 3px;
+    opacity: 0.45;
+  }
+}
+@keyframes cracha {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  60%,
+  96% {
+    transform: translateX(166px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@media (hover: hover) {
+  :where([data-screen="lesson"]) .op button:not(:disabled):hover {
+    border-color: var(--azul);
+  }
+}
+@media (min-width: 900px) {
+  :where([data-screen="lesson"]) main {
+    min-height: 0;
+    padding-top: 4vh;
+  }
+  :where([data-screen="lesson"]) #passo {
+    flex: none;
+    max-width: 600px;
+    width: 100%;
+    margin: auto;
+  }
+  :where([data-screen="lesson"]) #passo + .pe {
+    max-width: 600px;
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-screen="lesson"]) svg.d > *,
+  :where([data-screen="lesson"]) .cod em,
+  :where([data-screen="lesson"]) .cracha {
+    animation: none !important;
+  }
+  :where([data-screen="lesson"]) .cracha {
+    transform: translateX(83px);
+  }
+}

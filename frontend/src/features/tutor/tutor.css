@@ -1,0 +1,197 @@
+/* Conversa com o professor, dentro da tela da aula. */
+:where([data-screen="lesson"]) .ajuda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  justify-content: center;
+  margin-top: auto;
+}
+.novo:where([data-screen="lesson"]) .ajuda .naosei {
+  margin: 0;
+}
+:where([data-screen="lesson"]) #conversa {
+  border: 0;
+  color: var(--tinta);
+  width: 100%;
+  max-width: 600px;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  border-radius: 26px 26px 0 0;
+  padding: 0;
+  font:
+    18px/1.5 Texto,
+    sans-serif;
+}
+:where([data-screen="lesson"]) #conversa[open] {
+  display: flex;
+  flex-direction: column;
+}
+:where([data-screen="lesson"]) #conversa::backdrop {
+  background: rgba(26, 31, 69, 0.5);
+}
+:where([data-screen="lesson"]) #conversa .topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px 0 20px;
+}
+:where([data-screen="lesson"]) #conversa h2 {
+  color: var(--tinta);
+  font:
+    800 24px/1.15 Titulo,
+    sans-serif;
+  margin: 0;
+}
+:where([data-screen="lesson"]) #conversa .x {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  color: inherit;
+  cursor: pointer;
+}
+:where([data-screen="lesson"]) #conversa .sobre {
+  margin: 0;
+  padding: 6px 20px 12px;
+  font-size: 16px;
+  color: var(--suave);
+  border-bottom: 1px solid var(--linha);
+  max-height: 7.2em;
+  overflow: auto;
+}
+:where([data-screen="lesson"]) #falas {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 150px;
+}
+:where([data-screen="lesson"]) #falas .papo {
+  display: contents;
+}
+:where([data-screen="lesson"]) #falas p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+:where([data-screen="lesson"]) #falas .dele,
+:where([data-screen="lesson"]) #falas .meu {
+  max-width: 88%;
+  border-radius: 18px;
+  padding: 11px 15px;
+}
+:where([data-screen="lesson"]) #falas .dele {
+  background: #eef0f9;
+  align-self: flex-start;
+}
+:where([data-screen="lesson"]) #falas .meu {
+  background: var(--azul);
+  color: #fff;
+  align-self: flex-end;
+}
+:where([data-screen="lesson"]) #falas .dele b {
+  display: block;
+  font-size: 15px;
+  color: var(--suave);
+}
+:where([data-screen="lesson"]) #falas .nota {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 2px 0 -6px -8px;
+}
+:where([data-screen="lesson"]) #falas .nota button {
+  font:
+    700 15px Texto,
+    sans-serif;
+  background: none;
+  border: 0;
+  color: var(--azul2);
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+:where([data-screen="lesson"]) #falas .falha {
+  color: #8a1c05;
+}
+:where([data-screen="lesson"]) #conversa form {
+  padding: 4px 20px 18px;
+  display: grid;
+  gap: 10px;
+}
+:where([data-screen="lesson"]) #rapidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:where([data-screen="lesson"]) #rapidas button {
+  font:
+    700 16px Texto,
+    sans-serif;
+  color: var(--azul2);
+  background: #fff;
+  border: 2px solid #8d94b8;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+:where([data-screen="lesson"]) #conversa .linha {
+  display: flex;
+  gap: 8px;
+}
+:where([data-screen="lesson"]) #conversa input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  border: 2px solid #8d94b8;
+  border-radius: 16px;
+  padding: 11px 14px;
+}
+:where([data-screen="lesson"]) #conversa .vai {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 18px;
+  background: var(--azul);
+  color: #fff;
+  cursor: pointer;
+}
+:where([data-screen="lesson"]) #conversa .sai {
+  font: inherit;
+  font-weight: 700;
+  color: var(--azul2);
+  background: none;
+  border: 0;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+:where([data-screen="lesson"]) #conversa.pronta .sai {
+  background: var(--azul);
+  color: #fff;
+  border-radius: 16px;
+  text-decoration: none;
+  min-height: 54px;
+}
+:where([data-screen="lesson"]) #conversa.pronta .linha,
+:where([data-screen="lesson"]) #conversa.pronta #rapidas {
+  display: none;
+}
+:where([data-screen="lesson"]) #conversa button:disabled,
+:where([data-screen="lesson"]) #conversa input:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+@media (min-width: 900px) {
+  :where([data-screen="lesson"]) #conversa {
+    margin: auto;
+    border-radius: 26px;
+  }
+}

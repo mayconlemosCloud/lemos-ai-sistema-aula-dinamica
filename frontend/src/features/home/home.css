@@ -1,0 +1,324 @@
+/* Hoje e a escolha de aulas. */
+:where([data-screen="app"]) .capa .dia {
+  font-size: 16px;
+  white-space: nowrap;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 0;
+}
+:where([data-screen="app"]) .capa .dia b::first-letter {
+  text-transform: uppercase;
+}
+:where([data-screen="app"]) .capa svg.cena {
+  display: block;
+  width: 86%;
+  max-width: 400px;
+  margin: auto;
+}
+:where([data-screen="app"]) .convite {
+  padding: 18px 20px 4px;
+  display: grid;
+  gap: 10px;
+}
+:where([data-screen="app"]) .convite .pri,
+:where([data-screen="app"]) .convite .leve {
+  margin-top: 4px;
+}
+:where([data-screen="app"]) .sobre {
+  color: var(--suave);
+  font-size: 16px;
+}
+:where([data-screen="app"]) .escolhe {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--azul2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:where([data-screen="app"]) #aulas {
+  padding: 10px 20px 0;
+}
+:where([data-screen="app"]) #aulas .volta {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul);
+  font-weight: 700;
+}
+:where([data-screen="app"]) #aulas > p {
+  margin: 8px 0 4px;
+  color: var(--suave);
+  max-width: 60ch;
+}
+:where([data-screen="app"]) #todas h2 {
+  margin: 26px 0 12px;
+}
+:where([data-screen="app"]) #todas section a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 52px;
+  margin-bottom: 16px;
+}
+:where([data-screen="app"]) #todas small {
+  display: block;
+}
+:where([data-screen="app"]) .so {
+  background: #eef0f9;
+  padding: 28px 20px;
+}
+:where([data-screen="app"]) #prof {
+  margin: 26px 20px 0;
+  padding: 20px;
+  border: 2px solid var(--linha);
+  border-radius: 20px;
+  display: grid;
+  gap: 10px;
+}
+:where([data-screen="app"]) #prof p {
+  max-width: 68ch;
+}
+:where([data-screen="app"]) #prof .leve {
+  justify-self: start;
+  color: var(--azul);
+}
+:where([data-screen="app"]) #prof .leve:disabled {
+  color: var(--suave);
+  cursor: progress;
+}
+:where([data-screen="app"]) #prof .dep a {
+  color: var(--azul2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  padding: 9px 0;
+}
+:where([data-screen="app"]) #semana,
+:where([data-screen="app"]) #lado {
+  padding: 26px 20px 0;
+}
+:where([data-screen="app"]) #semana ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+:where([data-screen="app"]) #semana li {
+  position: relative;
+  padding-bottom: 22px;
+}
+:where([data-screen="app"]) #semana li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 55px;
+  bottom: 3px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--linha);
+}
+:where([data-screen="app"]) #semana li a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 52px;
+}
+:where([data-screen="app"]) .n {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+:where([data-screen="app"]) .n b {
+  display: block;
+}
+:where([data-screen="app"]) .feita {
+  color: var(--verde);
+  font-weight: 700;
+}
+:where([data-screen="app"]) #lado h2 {
+  margin-bottom: 10px;
+}
+:where([data-screen="app"]) .falta {
+  display: none;
+}
+:where([data-screen="app"]) .mats {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+:where([data-screen="app"]) .mats a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+:where([data-screen="app"]) .mats .barra {
+  margin-top: 7px;
+}
+@media (hover: hover) {
+  :where([data-screen="app"]) #semana a:hover b,
+  :where([data-screen="app"]) .mats a:hover b,
+  :where([data-screen="app"]) #todas a:hover b {
+    text-decoration: underline;
+  }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  :where([data-screen="app"]) #prox:not(:has(.so)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  :where([data-screen="app"]) .convite {
+    align-content: center;
+    padding: 24px;
+  }
+  :where([data-screen="app"]) #semana ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  :where([data-screen="app"]) #semana li::after {
+    display: none;
+  }
+  :where([data-screen="app"]) .mats {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+  }
+}
+@media (min-width: 1000px) {
+  :where([data-screen="app"]) #hoje,
+  :where([data-screen="app"]) #aulas {
+    max-width: 1320px;
+    margin: auto;
+    padding: 32px 0 0;
+    width: calc(100% - 80px);
+  }
+  :where([data-screen="app"]) #hoje {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 32px 40px;
+  }
+  :where([data-screen="app"]) #prox {
+    border-radius: 32px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1.15fr);
+    background: #eef0f9;
+    min-height: 400px;
+  }
+  :where([data-screen="app"]) #prox:has(.por) {
+    background: #ffcb3d;
+  }
+  :where([data-screen="app"]) #prox:has(.seg) {
+    background: #b9adff;
+  }
+  :where([data-screen="app"]) #prox:has(.dad) {
+    background: #6fdcc3;
+  }
+  :where([data-screen="app"]) #prox:has(.red) {
+    background: #ff9f86;
+  }
+  :where([data-screen="app"]) .capa {
+    order: 2;
+    display: flex;
+    align-items: end;
+  }
+  :where([data-screen="app"]) .capa .dia {
+    display: none;
+  }
+  :where([data-screen="app"]) .capa svg.cena {
+    width: 96%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  :where([data-screen="app"]) .convite {
+    align-content: center;
+    justify-items: start;
+    padding: 32px 0 32px 44px;
+    gap: 16px;
+  }
+  :where([data-screen="app"]) .convite h1 {
+    font-size: clamp(32px, 3.2vw, 44px);
+  }
+  :where([data-screen="app"]) .sobre {
+    color: inherit;
+    font-size: 17px;
+  }
+  :where([data-screen="app"]) .convite .pri,
+  :where([data-screen="app"]) .convite .leve {
+    width: auto;
+    padding: 16px clamp(20px, 2.4vw, 36px);
+    white-space: nowrap;
+  }
+  :where([data-screen="app"]) .so {
+    grid-column: 1/-1;
+    background: none;
+    padding: 40px 44px;
+  }
+  :where([data-screen="app"]) #lado {
+    padding: 0;
+    grid-area: 1/2;
+  }
+  :where([data-screen="app"]) #prox {
+    grid-area: 1/1;
+  }
+  :where([data-screen="app"]) .falta {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 18px;
+  }
+  :where([data-screen="app"]) .falta b {
+    display: block;
+    font:
+      800 68px/1 Titulo,
+      sans-serif;
+  }
+  :where([data-screen="app"]) #prof {
+    grid-column: 1/-1;
+    margin: 0;
+    padding: 22px 28px;
+  }
+  :where([data-screen="app"]) #semana {
+    grid-column: 1/-1;
+    padding: 0;
+  }
+  :where([data-screen="app"]) #semana ol {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 20px;
+  }
+  :where([data-screen="app"]) #semana li {
+    padding: 0 8px;
+  }
+  :where([data-screen="app"]) #semana li a {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  :where([data-screen="app"]) #semana .ico {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+  }
+  :where([data-screen="app"]) #semana .ico svg {
+    width: 42px;
+    height: 42px;
+  }
+  :where([data-screen="app"]) #semana li:not(:last-child)::after {
+    left: calc(50% + 42px);
+    right: auto;
+    top: 30px;
+    bottom: auto;
+    width: calc(100% - 84px);
+    height: 4px;
+  }
+  :where([data-screen="app"]) #aulas h1 {
+    font-size: 40px;
+  }
+  :where([data-screen="app"]) #todas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 40px;
+  }
+}

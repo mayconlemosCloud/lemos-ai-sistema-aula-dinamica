@@ -1,0 +1,35 @@
+/* Papéis fixos em todas as telas: amarelo = nome, verde = característica, lilás = ação, coral = erro ou virada. */
+:root{color-scheme:light;--mesa:#dfe4f2;--fundo:#eef2fb;--papel:#fff;--tinta:#1a1f45;--suave:#535a80;--linha:#cfd6ea;--azul:#3142c9;--azul2:#222f9c;--nome:#ffd04a;--como:#8fe0d0;--acao:#c3ccff;--vira:#ff7a59;--giz:#c2371a;--mao:"Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box}body{margin:0;background:var(--mesa);color:var(--tinta);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;padding:36px clamp(16px,3vw,48px) 70px}
+h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:23px;margin:54px 0 2px;line-height:1.25}p{margin:0}.sub{color:var(--suave);max-width:70ch;margin-top:6px}
+.fila{display:flex;flex-wrap:wrap;gap:34px 26px;margin-top:20px}
+figure{margin:0;width:min(362px,100%)}figcaption{min-height:76px;margin-bottom:10px}figcaption b{display:block;font-size:17px}figcaption span{color:var(--suave);font-size:15px;display:block;line-height:1.4}
+.tela{background:var(--fundo);border:9px solid var(--tinta);border-radius:38px;height:630px;padding:20px 17px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+.topo{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--suave)}.topo i{flex:1;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--nome) var(--p),var(--linha) var(--p))}.topo b{font-size:21px;color:var(--tinta);font-weight:400}
+.tit{font-size:21px;font-weight:700;line-height:1.25}
+.quadro{background:var(--papel);border-radius:20px;border:1px solid var(--linha);padding:16px 8px}
+.fr{position:relative;font-size:18.5px;font-weight:600;white-space:nowrap;text-align:center;padding:74px 0 12px;line-height:1.5}
+.fr.baixa{padding:12px 0 74px}.fr.solta{padding:8px 0 0}.fr.dois{padding:60px 0 60px}.fr.linha2{line-height:3.1;padding:20px 0 0}
+.fr span{padding:3px 3px;border-radius:7px}.fr .ap{opacity:.32}.n{background:var(--nome)}.c{background:var(--como)}.a{background:var(--acao)}.v{background:#ffd9ce}
+.fr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.seta{fill:none;stroke:var(--giz);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.seta.azul{stroke:var(--azul)}.seta.duv{stroke-dasharray:2 9}
+.mao{font-family:var(--mao);font-weight:700;fill:var(--giz);color:var(--giz);font-size:16px}.mao.azul{fill:var(--azul);color:var(--azul)}
+.fala{font-size:17px}.fala b{font-weight:700}
+.bt{margin-top:auto;background:var(--azul);color:#fff;font-weight:700;text-align:center;border-radius:15px;padding:14px;box-shadow:0 4px 0 var(--azul2);font-size:17px}
+.resp{border-radius:16px;padding:12px 14px;font-size:16px}.resp b{display:block}.nao{background:#ffe4dc}.sim{background:#d5f1eb}
+.selo{align-self:flex-start;background:var(--nome);border-radius:8px;padding:3px 10px;font-weight:700;font-size:15px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}.par div{background:var(--papel);border-radius:14px;padding:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 6px;border-top:1px solid var(--linha);text-align:left;vertical-align:top}tr:first-child>*{border:0;font-size:17px}
+.lei{font-size:18px;line-height:2.05}.lei span{border-radius:6px;padding:2px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.leg{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:15px;align-items:center}.leg b{border-radius:6px;padding:1px 8px}
+.tela svg.d{display:block;width:100%;height:auto}svg.d text{font-family:inherit;font-size:15px;fill:var(--tinta);font-weight:600}svg.d text.mao{font-family:var(--mao);fill:var(--giz);font-size:15px}svg.d text.azul{fill:var(--azul)}
+.pc{width:min(1130px,100%)}.pc .tela{height:auto;min-height:520px;border-radius:20px;padding:26px 34px}.pc .duas{display:grid;grid-template-columns:1.7fr 1fr;gap:26px;flex:1}.pc .fr{font-size:33px;padding:110px 0 16px}.pc .mao{font-size:21px}.pc .col{display:flex;flex-direction:column;gap:14px}
+.fontes{font-size:15px;max-width:80ch}.fontes li{margin:6px 0}a{color:var(--azul)}
+/* a tela 5 se desenha sozinha, em repetição */
+.move .fr svg .seta{stroke-dasharray:100;animation:risca 7s infinite}.move .fr .mao{animation:surge 7s infinite}.move .q1{animation:um 7s infinite}.move .q2{animation:dois 7s infinite}.move .so{animation:apaga 7s infinite}
+@keyframes risca{0%,27%{opacity:0;stroke-dashoffset:100;marker-end:none}28%{opacity:1;stroke-dashoffset:100;marker-end:none}45%{opacity:1;stroke-dashoffset:0;marker-end:none}46%,96%{opacity:1;stroke-dashoffset:0;marker-end:url(#pt)}100%{opacity:0;stroke-dashoffset:0;marker-end:none}}
+@keyframes surge{0%,46%{opacity:0}52%,96%{opacity:1}100%{opacity:0}}
+@keyframes um{0%,10%{background:transparent}16%,96%{background:var(--como)}100%{background:transparent}}
+@keyframes dois{0%,44%{background:transparent}50%,96%{background:var(--nome)}100%{background:transparent}}
+@keyframes apaga{0%,14%{opacity:1}24%,94%{opacity:.32}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.move *{animation:none!important}.move .fr svg .seta{stroke-dasharray:none}.move .q1{background:var(--como)}.move .q2{background:var(--nome)}}
+@media(max-width:400px){.fr{font-size:15.5px}.tela{height:auto;min-height:630px;padding:20px 12px 16px}}
+@media(max-width:800px){.pc .tela{padding:20px 14px}.pc .duas{grid-template-columns:1fr}.pc .fr{font-size:min(18.5px,4.3vw);padding-top:74px}.pc .mao{font-size:16px}}

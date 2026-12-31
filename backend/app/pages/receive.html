@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Abrindo seu estudo</title><p style="font:18px sans-serif;padding:24px">Abrindo seu estudo…</p>
+<script>
+(async () => {
+  const [chave, t] = location.hash.slice(1).split("|");
+  if (t) {
+    const r = await fetch("/api/receber", { method: "POST", headers: { "Content-Type": "application/json", "X-Chave": chave }, body: decodeURIComponent(t) });
+    if (!r.ok) { document.querySelector("p").textContent = "Não consegui trazer o seu progresso. Ele continua guardado no navegador."; return; }
+  }
+  location.replace("/");
+})();
+</script>

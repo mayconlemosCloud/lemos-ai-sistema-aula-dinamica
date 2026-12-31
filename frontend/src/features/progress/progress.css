@@ -1,0 +1,112 @@
+/* Como estou. */
+:where([data-screen="app"]) #estou {
+  padding: 22px 20px 0;
+}
+:where([data-screen="app"]) #estou > p {
+  margin-top: 6px;
+  color: var(--suave);
+  max-width: 62ch;
+}
+:where([data-screen="app"]) #estou h2 {
+  margin: 28px 0 4px;
+  font-size: 21px;
+}
+:where([data-screen="app"]) #estou .expl {
+  font-size: 16px;
+  color: var(--suave);
+}
+:where([data-screen="app"]) #fichas .gc {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+:where([data-screen="app"]) .conc {
+  border: 2px solid var(--linha);
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+:where([data-screen="app"]) .conc h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+:where([data-screen="app"]) .conc .deg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  color: var(--suave);
+}
+:where([data-screen="app"]) .conc .deg i {
+  width: 22px;
+  height: 8px;
+  border-radius: 9px;
+  background: #dfe2f0;
+}
+:where([data-screen="app"]) .conc .deg i.on {
+  background: var(--azul);
+}
+:where([data-screen="app"]) .conc .deg span {
+  margin-left: 6px;
+}
+:where([data-screen="app"]) .conc .an {
+  background: #fff4d6;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+:where([data-screen="app"]) .conc .an details {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+:where([data-screen="app"]) .conc .an summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: var(--azul2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:where([data-screen="app"]) .conc .an ul {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  font-size: 16px;
+}
+:where([data-screen="app"]) .conc .liga {
+  font-weight: 700;
+  color: var(--azul2);
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  justify-self: start;
+}
+@media (min-width: 1000px) {
+  :where([data-screen="app"]) #estou {
+    max-width: 1320px;
+    margin: auto;
+    padding: 32px 0 0;
+    width: calc(100% - 80px);
+  }
+  :where([data-screen="app"]) #estou h1 {
+    font-size: 40px;
+  }
+  :where([data-screen="app"]) #fichas .gc {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+}

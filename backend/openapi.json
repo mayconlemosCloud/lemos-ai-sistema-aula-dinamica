@@ -1,0 +1,1432 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Estudo ANPD",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/vivo": {
+      "get": {
+        "summary": "Alive",
+        "operationId": "alive_vivo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alive"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/receber": {
+      "get": {
+        "summary": "Receive Page",
+        "description": "Outro site pode abrir este endereço com um progresso inventado.\nPor isso ele só entra junto da chave, que o abrir.py lê do disco.",
+        "operationId": "receive_page_receber_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/receber": {
+      "post": {
+        "summary": "Receive",
+        "operationId": "receive_api_receber_post",
+        "parameters": [
+          {
+            "name": "x-chave",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Chave"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Arrival"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/progresso": {
+      "get": {
+        "summary": "Get Progress",
+        "operationId": "get_progress_api_progresso_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Put Progress",
+        "operationId": "put_progress_api_progresso_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgressUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/eventos": {
+      "post": {
+        "summary": "Post Events",
+        "operationId": "post_events_api_eventos_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Events"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/terminou": {
+      "post": {
+        "summary": "Finished",
+        "description": "Fim de aula, revisão ou treino. Marca a revisão e o edital, e a ficha é atualizada por trás, sem prender a tela.",
+        "operationId": "finished_api_terminou_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Finish",
+                "default": {
+                  "modo": "aula",
+                  "erros": 0
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Finished"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Ok"
+                    }
+                  ],
+                  "title": "Response Finished Api Terminou Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plano": {
+      "get": {
+        "summary": "Get Plan",
+        "operationId": "get_plan_api_plano_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orientacao": {
+      "post": {
+        "summary": "Orientation",
+        "operationId": "orientation_api_orientacao_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Orientation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conversa": {
+      "post": {
+        "summary": "Conversation",
+        "operationId": "conversation_api_conversa_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Message"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reply"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/avaliar": {
+      "post": {
+        "summary": "Rate",
+        "operationId": "rate_api_avaliar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rating"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/treino": {
+      "get": {
+        "summary": "Get Training",
+        "operationId": "get_training_api_treino_get",
+        "parameters": [
+          {
+            "name": "c",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "C"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Training"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/como-estou": {
+      "get": {
+        "summary": "Overview",
+        "operationId": "overview_api_como_estou_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/anotacao/{id}/discordo": {
+      "post": {
+        "summary": "Disagree",
+        "operationId": "disagree_api_anotacao__id__discordo_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Alive": {
+        "properties": {
+          "estudo": {
+            "type": "boolean",
+            "title": "Estudo"
+          },
+          "versao": {
+            "type": "integer",
+            "title": "Versao"
+          }
+        },
+        "type": "object",
+        "required": [
+          "estudo",
+          "versao"
+        ],
+        "title": "Alive"
+      },
+      "Arrival": {
+        "properties": {
+          "aulas": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Aulas",
+            "default": {}
+          },
+          "edital": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Edital",
+            "default": {}
+          },
+          "eventos": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Eventos",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "Arrival"
+      },
+      "Beaten": {
+        "properties": {
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "ate": {
+            "type": "string",
+            "title": "Ate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "texto",
+          "ate"
+        ],
+        "title": "Beaten"
+      },
+      "Concept": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "aula": {
+            "type": "string",
+            "title": "Aula"
+          },
+          "materia": {
+            "type": "string",
+            "title": "Materia"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "voltar",
+              "melhorando",
+              "firmou"
+            ],
+            "title": "Estado"
+          },
+          "grau": {
+            "type": "integer",
+            "title": "Grau"
+          },
+          "maximo": {
+            "type": "integer",
+            "title": "Maximo"
+          },
+          "respostas": {
+            "type": "integer",
+            "title": "Respostas"
+          },
+          "certas": {
+            "type": "integer",
+            "title": "Certas"
+          },
+          "ultima": {
+            "type": "string",
+            "title": "Ultima"
+          },
+          "esqueceu": {
+            "type": "boolean",
+            "title": "Esqueceu"
+          },
+          "volta": {
+            "type": "boolean",
+            "title": "Volta"
+          },
+          "seguidos": {
+            "type": "integer",
+            "title": "Seguidos"
+          },
+          "tendencia": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Trend"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "treina": {
+            "type": "boolean",
+            "title": "Treina"
+          },
+          "anotacao": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Note"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "venceu": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beaten"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "aula",
+          "materia",
+          "estado",
+          "grau",
+          "maximo",
+          "respostas",
+          "certas",
+          "ultima",
+          "esqueceu",
+          "volta",
+          "seguidos",
+          "tendencia",
+          "treina",
+          "anotacao",
+          "venceu"
+        ],
+        "title": "Concept"
+      },
+      "Event": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Id"
+          },
+          "dia": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\d$",
+            "title": "Dia"
+          },
+          "quando": {
+            "type": "integer",
+            "title": "Quando"
+          },
+          "aula": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Aula"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "resposta",
+              "outro_jeito"
+            ],
+            "title": "Tipo"
+          },
+          "alvo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alvo"
+          },
+          "certo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certo"
+          },
+          "repete": {
+            "type": "boolean",
+            "title": "Repete",
+            "default": false
+          },
+          "modo": {
+            "type": "string",
+            "enum": [
+              "aula",
+              "revisao",
+              "erros",
+              "treino"
+            ],
+            "title": "Modo",
+            "default": "aula"
+          },
+          "dica": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Dica",
+            "default": 0
+          },
+          "conceito": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conceito"
+          },
+          "escolhida": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escolhida"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "dia",
+          "quando",
+          "aula",
+          "tipo"
+        ],
+        "title": "Event"
+      },
+      "Events": {
+        "properties": {
+          "eventos": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Eventos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "eventos"
+        ],
+        "title": "Events"
+      },
+      "Finish": {
+        "properties": {
+          "aula": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aula"
+          },
+          "modo": {
+            "type": "string",
+            "enum": [
+              "aula",
+              "revisao",
+              "erros"
+            ],
+            "title": "Modo",
+            "default": "aula"
+          },
+          "erros": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Erros",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "Finish"
+      },
+      "Finished": {
+        "properties": {
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "estudou",
+              "refez",
+              "cedo",
+              "firmou",
+              "nao_firmou",
+              "erros"
+            ],
+            "title": "Situacao"
+          },
+          "dias": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dias"
+          },
+          "estado": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Estado"
+          },
+          "edital": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Edital"
+          },
+          "quando": {
+            "type": "integer",
+            "title": "Quando"
+          }
+        },
+        "type": "object",
+        "required": [
+          "situacao",
+          "dias",
+          "estado",
+          "edital",
+          "quando"
+        ],
+        "title": "Finished"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Message": {
+        "properties": {
+          "pergunta": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Pergunta"
+          },
+          "momento": {
+            "type": "string",
+            "enum": [
+              "antes",
+              "depois"
+            ],
+            "title": "Momento"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Texto"
+          },
+          "conversa": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversa"
+          },
+          "resposta": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resposta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pergunta",
+          "momento",
+          "texto"
+        ],
+        "title": "Message"
+      },
+      "Note": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "desde": {
+            "type": "string",
+            "title": "Desde"
+          },
+          "provas": {
+            "items": {
+              "$ref": "#/components/schemas/Proof"
+            },
+            "type": "array",
+            "title": "Provas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "texto",
+          "desde",
+          "provas"
+        ],
+        "title": "Note"
+      },
+      "Ok": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "title": "Ok"
+      },
+      "Option": {
+        "properties": {
+          "aula": {
+            "type": "string",
+            "title": "Aula"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "materia": {
+            "type": "string",
+            "title": "Materia"
+          },
+          "erros": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Erros"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "revisar",
+              "erros",
+              "continuar",
+              "nova"
+            ],
+            "title": "Tipo"
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo"
+          },
+          "botao": {
+            "type": "string",
+            "title": "Botao"
+          },
+          "link": {
+            "type": "string",
+            "title": "Link"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aula",
+          "nome",
+          "materia",
+          "erros",
+          "tipo",
+          "motivo",
+          "botao",
+          "link"
+        ],
+        "title": "Option"
+      },
+      "Orientation": {
+        "properties": {
+          "opcao": {
+            "$ref": "#/components/schemas/Option"
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo"
+          },
+          "dica": {
+            "type": "string",
+            "title": "Dica"
+          },
+          "causa": {
+            "type": "string",
+            "enum": [
+              "nao_sabia",
+              "confundiu",
+              "pegadinha",
+              "sem_dados"
+            ],
+            "title": "Causa"
+          },
+          "chamada": {
+            "type": "integer",
+            "title": "Chamada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "opcao",
+          "motivo",
+          "dica",
+          "causa",
+          "chamada"
+        ],
+        "title": "Orientation"
+      },
+      "Overview": {
+        "properties": {
+          "voltar": {
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "type": "array",
+            "title": "Voltar"
+          },
+          "melhorando": {
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "type": "array",
+            "title": "Melhorando"
+          },
+          "firmou": {
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "type": "array",
+            "title": "Firmou"
+          },
+          "dias": {
+            "type": "integer",
+            "title": "Dias"
+          },
+          "respostas": {
+            "type": "integer",
+            "title": "Respostas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "voltar",
+          "melhorando",
+          "firmou",
+          "dias",
+          "respostas"
+        ],
+        "title": "Overview"
+      },
+      "Plan": {
+        "properties": {
+          "opcoes": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "type": "array",
+            "title": "Opcoes"
+          },
+          "erros": {
+            "type": "boolean",
+            "title": "Erros"
+          },
+          "treino": {
+            "type": "integer",
+            "title": "Treino"
+          },
+          "feita": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feita"
+          }
+        },
+        "type": "object",
+        "required": [
+          "opcoes",
+          "erros",
+          "treino",
+          "feita"
+        ],
+        "title": "Plan"
+      },
+      "Progress": {
+        "properties": {
+          "aulas": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Aulas"
+          },
+          "edital": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Edital"
+          },
+          "quando": {
+            "type": "integer",
+            "title": "Quando"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aulas",
+          "edital",
+          "quando"
+        ],
+        "title": "Progress",
+        "description": "Por aula: p (passo em que parou), r (respostas do meio), feito, rev, n. No edital: assunto -> 1 ou 2."
+      },
+      "ProgressUpdate": {
+        "properties": {
+          "aulas": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Aulas"
+          },
+          "edital": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Edital"
+          },
+          "quando": {
+            "type": "integer",
+            "title": "Quando"
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aulas",
+          "edital",
+          "quando"
+        ],
+        "title": "ProgressUpdate"
+      },
+      "Proof": {
+        "properties": {
+          "dia": {
+            "type": "string",
+            "title": "Dia"
+          },
+          "pergunta": {
+            "type": "string",
+            "title": "Pergunta"
+          },
+          "marcou": {
+            "type": "string",
+            "title": "Marcou"
+          },
+          "certa": {
+            "type": "string",
+            "title": "Certa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dia",
+          "pergunta",
+          "marcou",
+          "certa"
+        ],
+        "title": "Proof"
+      },
+      "Rating": {
+        "properties": {
+          "chamada": {
+            "type": "integer",
+            "title": "Chamada"
+          },
+          "ajudou": {
+            "type": "boolean",
+            "title": "Ajudou"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chamada",
+          "ajudou"
+        ],
+        "title": "Rating"
+      },
+      "Reply": {
+        "properties": {
+          "conversa": {
+            "type": "integer",
+            "title": "Conversa"
+          },
+          "chamada": {
+            "type": "integer",
+            "title": "Chamada"
+          },
+          "dica": {
+            "type": "integer",
+            "title": "Dica"
+          },
+          "acabou": {
+            "type": "boolean",
+            "title": "Acabou"
+          },
+          "mensagem": {
+            "type": "string",
+            "title": "Mensagem"
+          },
+          "entendeu": {
+            "type": "boolean",
+            "title": "Entendeu"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conversa",
+          "chamada",
+          "dica",
+          "acabou",
+          "mensagem",
+          "entendeu"
+        ],
+        "title": "Reply"
+      },
+      "Training": {
+        "properties": {
+          "questoes": {
+            "items": {
+              "$ref": "#/components/schemas/TrainingQuestion"
+            },
+            "type": "array",
+            "title": "Questoes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questoes"
+        ],
+        "title": "Training"
+      },
+      "TrainingQuestion": {
+        "properties": {
+          "aula": {
+            "type": "string",
+            "title": "Aula"
+          },
+          "alvo": {
+            "type": "string",
+            "title": "Alvo"
+          },
+          "conceito": {
+            "type": "string",
+            "title": "Conceito"
+          },
+          "grau": {
+            "type": "integer",
+            "title": "Grau"
+          },
+          "uso": {
+            "type": "string",
+            "title": "Uso"
+          },
+          "origem": {
+            "type": "string",
+            "title": "Origem"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "certa": {
+            "type": "string",
+            "title": "Certa"
+          },
+          "porque": {
+            "type": "string",
+            "title": "Porque"
+          },
+          "explicar": {
+            "type": "boolean",
+            "title": "Explicar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aula",
+          "alvo",
+          "conceito",
+          "grau",
+          "uso",
+          "origem",
+          "texto",
+          "certa",
+          "porque",
+          "explicar"
+        ],
+        "title": "TrainingQuestion"
+      },
+      "Trend": {
+        "properties": {
+          "antes": {
+            "type": "integer",
+            "title": "Antes"
+          },
+          "agora": {
+            "type": "integer",
+            "title": "Agora"
+          },
+          "de": {
+            "type": "integer",
+            "title": "De"
+          }
+        },
+        "type": "object",
+        "required": [
+          "antes",
+          "agora",
+          "de"
+        ],
+        "title": "Trend"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

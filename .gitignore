@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+*.egg-info/
+
+# progresso do aluno: nunca vai para o git (servidor/ é o lugar antigo do banco)
+servidor/
+*.db
+*.db-*
+*.chave
+*.log
+.env
+.env.*
+
+# extração bruta das provas
+parte*.json

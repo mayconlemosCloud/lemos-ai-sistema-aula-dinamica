@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treino ANPD</title>
+<style>
+:root{--fundo:#f5f3ee;--papel:#fff;--tinta:#22302c;--suave:#5d6a66;--linha:#dcd9d0;--verde:#1f6f54;--verde2:#e3f0ea;--erro:#a63d2b;--erro2:#f8e8e4;--foco:#c98a1b}
+@media(prefers-color-scheme:dark){:root{--fundo:#161c1a;--papel:#1f2724;--tinta:#e8ece9;--suave:#a3b0ab;--linha:#35403c;--verde:#5cc09b;--verde2:#1d382e;--erro:#f0917f;--erro2:#40241f;--foco:#e3ad4b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:18px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 140px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 6px}h2{font-size:20px;margin:36px 0 10px}
+p{margin:0 0 12px}.suave{color:var(--suave);font-size:16px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:52px;border-radius:12px;border:2px solid var(--linha);background:var(--papel);padding:10px 18px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.principal{display:block;width:100%;min-height:68px;font-size:21px;background:var(--verde);border-color:var(--verde);color:var(--papel)}
+.link{border:0;background:none;min-height:44px;padding:6px 4px;text-decoration:underline;font-weight:400;color:var(--suave)}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:20px;margin:18px 0}
+select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--linha);background:var(--papel);padding:8px 10px}
+.passos{display:flex;gap:8px;flex:1}.passos i{height:8px;flex:1;border-radius:4px;background:var(--linha)}.passos i.f{background:var(--verde)}
+.topo{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.ctx{white-space:pre-line;color:var(--suave);font-size:16px}
+details .ctx{max-height:45vh;overflow:auto;margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}
+.item{font-size:21px;line-height:1.55;margin:14px 0 4px;overflow-wrap:anywhere}
+.barra{position:fixed;inset:auto 0 0 0;background:var(--fundo);border-top:1px solid var(--linha);padding:12px 18px}
+.barra>div{max-width:684px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.barra .um{grid-column:1/-1}
+.res{border-radius:12px;padding:14px 16px;margin:16px 0}.res b{font-size:20px;display:block}
+.certo{background:var(--verde2)}.errado{background:var(--erro2)}.branco{background:var(--papel);border:1px solid var(--linha)}
+textarea,input[type=text]{width:100%;border:1px solid var(--linha);border-radius:10px;background:var(--papel);padding:10px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.acoes button{font-size:16px;min-height:46px}
+a{color:var(--verde)}
+.lin{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:16px}
+.lin .t{grid-column:1/-1;height:6px;background:var(--linha);border-radius:3px;overflow:hidden}.lin .t i{display:block;height:100%;background:var(--verde)}
+ul{padding-left:22px}li{margin-bottom:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main id="tela" aria-live="polite"></main>
+<script src="../../backend/app/data/questions/questoes.js"></script>
+<script>
+"use strict";
+const PROVA = new Date(2027, 3, 18), DIA = 864e5, INTERVALOS = [1, 3, 7, 16, 35], TAM = 5;
+// ordem de prioridade: o que tem prova específica (70 itens) e base comum, do mais ao menos aproveitável
+const ORDEM = ["Proteção de dados e LGPD","Estatística","Aprendizado de máquina e IA","Ciência de dados e BI","Bancos de dados e SQL","Regulação","Direito administrativo","Português","Python e programação","Economia","Ética pública e Lei 8.112","ECA Digital e Marco Civil"];
+const id = q => q.p.split("/").pop() + "#" + q.n;
+const porId = new Map(QUESTOES.map(q => [id(q), q]));
+const CH = "treino-anpd-v1";
+let S = JSON.parse(localStorage.getItem(CH) || '{"r":{},"dist":[],"dias":{}}');
+const salvar = () => localStorage.setItem(CH, JSON.stringify(S));
+const hoje = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+const tela = document.getElementById("tela");
+function el(tag, props = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v);
+  e.append(...filhos.filter(f => f != null)); return e;
+}
+function mostrar(...n) { tela.replaceChildren(...n.filter(Boolean)); scrollTo(0, 0); }
+
+function placar(m) {
+  let n = 0, c = 0, e = 0;
+  for (const [k, r] of Object.entries(S.r)) if (porId.get(k)?.m === m) { n++; if (r.u === "c") c++; if (r.u === "e") e++; }
+  return { n, c, e };
+}
+const vencidas = () => Object.entries(S.r).filter(([k, r]) => r.v && r.v <= hoje() && porId.has(k)).map(([k]) => porId.get(k));
+function sugerida() {           // primeiro as nunca vistas, na ordem; depois a de pior aproveitamento
+  const nova = ORDEM.find(m => placar(m).n < TAM); if (nova) return nova;
+  return [...ORDEM].sort((a, b) => { const f = m => { const p = placar(m); return (p.c - p.e) / p.n; }; return f(a) - f(b); })[0];
+}
+function montar(m) {
+  const rev = vencidas().slice(0, 2);
+  const novas = QUESTOES.filter(q => q.m === m && !S.r[id(q)]);
+  novas.sort((a, b) => (a.c.length > 500) - (b.c.length > 500) || b.a - a.a);
+  const base = novas.slice(0, 40);
+  while (rev.length < TAM && base.length) rev.push(base.splice(Math.floor(Math.random() * base.length), 1)[0]);
+  return rev;
+}
+
+function inicio() {
+  document.querySelector(".barra")?.remove();
+  const dias = Math.max(0, Math.ceil((PROVA - hoje()) / DIA)), feitas = S.dias[hoje()] || 0, rev = vencidas().length;
+  let m = sugerida();
+  const sel = el("select", { id: "mat", onchange: () => m = sel.value }, ...ORDEM.map(x => el("option", { value: x, textContent: x, selected: x === m })));
+  const vistos = ORDEM.map(x => [x, placar(x)]).filter(([, p]) => p.n);
+  mostrar(
+    el("p", { className: "suave", textContent: `Faltam ${dias} dias para a prova da ANPD` }),
+    el("h1", { textContent: feitas ? `Hoje você já fez ${feitas} questões.` : "Só 5 questões. Uns 5 minutos." }),
+    el("p", { className: "suave", textContent: rev ? `${rev} ${rev === 1 ? "questão voltou" : "questões voltaram"} para revisão. Elas entram primeiro, até 2 por rodada.` : "Uma por vez, com a resposta na hora." }),
+    el("button", { className: "principal", textContent: feitas ? "Fazer mais 5" : "Começar", onclick: () => sessao(montar(m)) }),
+    el("div", { className: "cartao" }, el("label", { htmlFor: "mat", textContent: "Matéria desta rodada" }), sel,
+      el("p", { className: "suave", style: "margin:8px 0 0", textContent: "Já escolhi uma. Só mude se quiser." })),
+    vistos.length ? el("section", {}, el("h2", { textContent: "Como você está" }), ...vistos.map(([x, p]) => {
+      const t = el("i"); t.style.width = 100 * p.c / p.n + "%";
+      return el("div", { className: "lin" }, el("span", { textContent: x }), el("span", { textContent: `${p.c} de ${p.n} certas` }), el("div", { className: "t" }, t)); })) : null,
+    el("button", { className: "link", textContent: "Como o Cebraspe costuma cobrar", onclick: banca }));
+}
+
+function sessao(lista) {
+  let k = 0; const R = [];
+  const barra = el("div", { className: "barra" }); document.body.append(barra);
+  const topo = () => el("div", { className: "topo" },
+    el("div", { className: "passos", role: "img", ariaLabel: `Questão ${k + 1} de ${lista.length}` }, ...lista.map((_, i) => el("i", { className: i < R.length ? "f" : "" }))),
+    el("button", { className: "link", textContent: "Sair", onclick: () => { barra.remove(); inicio(); } }));
+  const partes = q => {
+    const i = q.c.toLowerCase().lastIndexOf("julgue"), corte = q.c.lastIndexOf("\n", i);
+    const longo = q.c.length > 450 && corte > 0;
+    return [longo ? el("details", { open: true }, el("summary", { textContent: "Texto da questão (abrir ou fechar)" }), el("div", { className: "ctx", textContent: q.c.slice(0, corte).trim() })) : null,
+      el("p", { className: "ctx", textContent: longo ? q.c.slice(corte).trim() : q.c }), el("p", { className: "item", textContent: q.i })];
+  };
+  const dist = () => {
+    const inp = el("input", { type: "text", id: "dist", placeholder: "Ex.: responder mensagem, pagar conta" });
+    const f = el("form", { onsubmit: ev => { ev.preventDefault(); if (!inp.value.trim()) return; S.dist.push(inp.value.trim()); salvar(); inp.value = ""; aviso.textContent = "Guardado. Eu te lembro no fim da rodada."; } },
+      el("label", { htmlFor: "dist", className: "suave", textContent: "Escreva e volte. Eu te lembro no fim." }), inp);
+    const aviso = el("p", { className: "suave", role: "status" });
+    return el("details", {}, el("summary", { className: "suave", textContent: "Lembrei de outra coisa" }), f, aviso);
+  };
+  function pergunta() {
+    const q = lista[k];
+    const b = (t, v) => el("button", { textContent: t, onclick: () => responder(v) });
+    mostrar(topo(), el("p", { className: "suave", textContent: q.m }), ...partes(q), dist());
+    barra.replaceChildren(el("div", {}, b("Certo", "C"), b("Errado", "E"), b("Não sei", "")));
+  }
+  function responder(v) {
+    const q = lista[k], ch = id(q), ant = S.r[ch], u = !v ? "b" : v === q.g ? "c" : "e";
+    let nivel = u === "c" ? (ant?.k ?? 1) + 1 : 0;
+    const agendar = () => { S.r[ch] = { u, k: nivel, v: nivel < INTERVALOS.length ? hoje() + INTERVALOS[nivel] * DIA : 0 }; salvar(); };
+    agendar(); S.dias[hoje()] = (S.dias[hoje()] || 0) + 1; salvar(); R.push(u);
+    const certo = q.g === "C" ? "CERTO" : "ERRADO";
+    const volta = el("span", {}), txt = () => volta.textContent = S.r[ch].v ? ` Ela volta em ${INTERVALOS[nivel]} ${INTERVALOS[nivel] === 1 ? "dia" : "dias"}.` : " Essa você já dominou.";
+    txt();
+    const pedido = `Explique de forma curta e simples, com um exemplo do dia a dia, por que o gabarito oficial deste item do Cebraspe é ${certo}. Cite a lei ou o conceito e, se a lei mudou depois de ${q.a}, avise.\n\n${q.c}\n\nItem: ${q.i}`;
+    const cop = el("button", { textContent: "Copiar para uma IA explicar", onclick: async () => {
+      try { await navigator.clipboard.writeText(pedido); } catch { const t = el("textarea", { value: pedido }); document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+      cop.textContent = "Copiado. Cole no ChatGPT ou Claude"; } });
+    const chute = u === "c" ? el("button", { textContent: "Acertei no chute", onclick: () => { nivel = 0; agendar(); txt(); chute.disabled = true; } }) : null;
+    mostrar(topo(), el("p", { className: "suave", textContent: q.m }),
+      el("div", { className: "res " + { c: "certo", e: "errado", b: "branco" }[u] },
+        el("b", { textContent: { c: "Você acertou.", e: "Não foi dessa vez.", b: "Deixar em branco não perde ponto." }[u] }),
+        el("span", { textContent: `Gabarito oficial: ${certo}.` }), volta),
+      ...partes(q),
+      el("label", { htmlFor: "pq", textContent: "Explique com suas palavras, em uma frase (opcional)" }),
+      el("textarea", { id: "pq", rows: 2, value: S.r[ch].f || S.notas?.[ch] || "", oninput: ev => { (S.notas ??= {})[ch] = ev.target.value; salvar(); } }),
+      el("div", { className: "acoes" }, cop, chute),
+      el("p", { className: "suave", style: "margin-top:14px" }, `${q.o.replaceAll("_", " ")}, ${q.a}, item ${q.n}. `,
+        el("a", { href: q.p, target: "_blank", rel: "noopener", textContent: "Ver prova" }), " · ", el("a", { href: q.t, target: "_blank", rel: "noopener", textContent: "Ver gabarito" })), dist());
+    barra.replaceChildren(el("div", {}, el("button", { className: "principal um", textContent: k + 1 < lista.length ? "Próxima" : "Ver resultado", onclick: () => { k++; k < lista.length ? pergunta() : fim(); } })));
+    barra.querySelector("button").focus({ preventScroll: true });
+  }
+  function fim() {
+    barra.remove(); document.onkeydown = null;
+    const c = R.filter(x => x === "c").length, e = R.filter(x => x === "e").length, b = R.length - c - e, d = S.dist.splice(0); salvar();
+    mostrar(el("h1", { textContent: "Rodada concluída." }),
+      el("div", { className: "cartao" }, el("p", { textContent: `${c} certas, ${e} erradas, ${b} em branco.` }),
+        el("p", { style: "margin:0", textContent: `Na conta do Cebraspe: ${c} − ${e} = ${c - e} ${Math.abs(c - e) === 1 ? "ponto" : "pontos"}.` })),
+      e + b ? el("p", { textContent: "O que você errou ou não sabia volta amanhã. Você não precisa lembrar de revisar." }) : null,
+      d.length ? el("section", {}, el("h2", { textContent: "Você queria lembrar de" }), el("ul", {}, ...d.map(x => el("li", { textContent: x })))) : null,
+      el("button", { className: "principal", textContent: "Fazer mais 5", onclick: () => sessao(montar(sugerida())) }),
+      el("button", { className: "link", textContent: "Parar por agora", onclick: inicio }));
+  }
+  document.onkeydown = ev => {
+    if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName) || ev.ctrlKey || ev.metaKey) return;
+    const i = { c: 0, e: 1, n: 2 }[ev.key.toLowerCase()], bs = barra.querySelectorAll("button"); if (i != null && bs.length === 3) bs[i].click();
+  };
+  pergunta();
+}
+
+function banca() {
+  const P = [...META.padroes].filter(p => p.n >= 80).sort((a, b) => b.errado - a.errado);
+  mostrar(el("button", { className: "link", textContent: "Voltar", onclick: inicio }), el("h1", { textContent: "Como o Cebraspe costuma cobrar" }),
+    el("p", { textContent: `Medi ${META.unicas.toLocaleString("pt-BR")} itens de ${META.provas} provas (${META.concursos} concursos, 2022 a 2026). No geral, ${META.errado}% são ERRADO: marcar tudo igual dá perto de zero.` }),
+    el("p", { className: "suave", textContent: "Quando o item traz estas palavras, a chance de ser ERRADO muda. É um sinal para ler com calma, não uma regra para chutar." }),
+    ...P.map(p => { const t = el("i"); t.style.width = p.errado + "%"; return el("div", { className: "lin" }, el("span", { textContent: `“${p.termo}”` }), el("span", { textContent: `${p.errado}% ERRADO · ${p.n} itens` }), el("div", { className: "t" }, t)); }));
+}
+inicio();
+</script>
+</body>
+</html>

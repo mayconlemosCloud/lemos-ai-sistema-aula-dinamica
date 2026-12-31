@@ -1,0 +1,5 @@
+/* A ordem importa: é a mesma em que a página antiga carregava os estilos. */
+@import "./styles/board.css";
+@import "./styles/page.css";
+@import "./styles/layout.css";
+@import "../tutor/tutor.css";

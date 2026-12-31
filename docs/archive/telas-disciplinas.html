@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telas de cada disciplina</title>
+<link rel="stylesheet" href="css/telas.css">
+<style>
+.ind{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding:0;list-style:none}
+.item{font-size:16.5px;font-weight:600;line-height:1.42}.fala.p{font-size:16px}
+/* cada disciplina tem o seu tipo de quadro */
+.grade{background-image:linear-gradient(#e4e9f6 1px,transparent 1px),linear-gradient(90deg,#e4e9f6 1px,transparent 1px);background-size:20px 20px}
+.cod{background:#171b38;color:#e8ebff;border-radius:16px;padding:12px 8px;font:600 15.5px/1.75 Consolas,"Cascadia Mono",monospace;white-space:pre;overflow:hidden;flex-shrink:0}
+.cod span{display:block;padding:0 8px;border-radius:7px}.cod .on{background:#3142c9}.cod .of{opacity:.5}.cod i{color:#ffd04a;font-style:normal}.cod u{color:#8fe0d0;text-decoration:none}
+.dado{width:100%;background:var(--papel);border-radius:12px;overflow:hidden;font-size:15px}.dado th{background:var(--acao);font-size:14px;padding:5px 8px}.dado tr:first-child>*{font-size:14px}.dado td{padding:5px 8px}.dado .on td{background:#ffeeb8}.dado .no td{opacity:.4}
+.opc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}.opc div{background:var(--papel);border:2px solid var(--linha);border-radius:15px;padding:13px;text-align:center;font-weight:700;display:grid;place-items:center}
+.bl{border-radius:12px;padding:9px 12px;font-size:15.5px;line-height:1.4}.bl b{display:block;font-size:14px}
+.cod em{font-style:normal;opacity:.45;background:linear-gradient(#ff7a59,#ff7a59) no-repeat 0 55%/100% 3px;animation:golpe 6s infinite}
+.cracha{animation:cracha 6s infinite ease-in-out}
+@keyframes golpe{0%,25%{background-size:0 3px;opacity:1}50%,96%{background-size:100% 3px;opacity:.45}100%{background-size:0 3px;opacity:1}}
+@keyframes cracha{0%,20%{transform:translateX(0)}60%,96%{transform:translateX(166px)}100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.cod em,.cracha{animation:none}.cracha{transform:translateX(83px)}}
+.acende{animation:acende 5s infinite both}.nada{animation:nada 4s infinite ease-in-out alternate}.pinga{animation:pinga 2.2s infinite ease-in}
+@keyframes acende{0%{opacity:.15}14%,90%{opacity:1}100%{opacity:.15}}@keyframes nada{to{transform:translate(44px,-22px)}}@keyframes pinga{0%{transform:translateY(-14px);opacity:0}15%{opacity:1}80%{transform:translateY(74px);opacity:1}100%{transform:translateY(80px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.acende,.nada,.pinga{animation:none}}
+.pc .cod{font-size:20px;padding:20px 14px}
+</style>
+</head>
+<body>
+<h1>Suas matérias de TI, cada uma do seu jeito</h1>
+<p class="sub">Só desenho, sem clique. Cada disciplina tem o seu tipo de quadro e termina com uma questão real do Cebraspe. O gabarito é o oficial; as explicações são do treino, não da banca. Personagens e números são exemplos. As de Português estão em <a href="telas.html">outra prancha</a>.</p>
+<ul class="ind" id="ind"></ul>
+<div id="p"></div>
+<script src="js/telas.js"></script>
+<script src="js/desenho.js"></script>
+<script src="telas-questoes.js"></script>
+<script>
+"use strict";
+let N = 0;
+const t = (nome, desc, tt, ...c) => f(++N, nome, desc, topo(777, "") + tit(tt) + c.join(""));
+const real = (k, desc, des, porque) => { const r = REAL[k]; return f(++N, "Na prova", desc, topo(777, "") + `<span class="selo">Questão real · ${r.o} ${r.a}</span><p class="item">${r.i}</p>${des}<div class="resp ${r.g === "C" ? "sim" : "nao"}" style="margin-top:auto"><b>Gabarito oficial: ${r.g === "C" ? "CERTO" : "ERRADO"}</b>${porque}</div>`); };
+const tab = (cab, ...l) => `<table class="dado"><tr>${cab.map(x => `<th>${x}</th>`).join("")}</tr>${l.map(([k, ...v]) => `<tr class="${k}">${v.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const caixas = (y, v, on = -1) => v.map((x, i) => `<rect x="${12 + i * 70}" y="${y}" width="62" height="46" rx="9" fill="${i === on ? AM : LI}"/>${T(43 + i * 70, y + 29, x)}${T(43 + i * 70, y + 64, i, "middle", "font-weight:400;font-size:14px")}`).join("");
+
+const abre = (tt, oque, serve, antes, b) => t("Abertura", "O que é, para que serve e o que precisa saber antes.", tt, `<div class="bl n"><b>o que é</b>${oque}</div><div class="bl c"><b>para que serve</b>${serve}</div><div class="bl a"><b>o que preciso saber antes</b>${antes}</div>`, bt(b));
+
+const SEC = [
+["etica", "Ética pública", "O jeito: um caso. Vem a cena, depois a regra, e só então a pessoa decide.",
+ abre("O que é ética pública?","São as regras de comportamento de quem trabalha para o governo.","Para o servidor decidir pelo interesse de todos, e não pelo dele.","Nada. Começamos do zero.","Ver um caso"),
+ t("O caso", "Começa com uma cena, não com a lei.", "João recebeu um relógio",
+  Q(S(190, cx(6, 20, 118, 54, "Empresa", LI, "quer ser aprovada") + L("M130 47H172") + cx(178, 20, 116, 54, "João", AM, "servidor da ANPD") + M(150, 32, "") + `<rect x="112" y="98" width="76" height="52" rx="8" fill="${CO}"/>` + ln("M150 98V150M112 116H188", "#c2371a", 4) + ln("M150 98C132 76 122 92 150 98C178 92 168 76 150 98", "#c2371a", 4) + M(150, 178, "um relógio caro de presente"))),
+  P("A empresa está sendo fiscalizada por João. Isso vira um problema."), bt("Qual problema?")),
+ t("O que está em jogo", "Duas setas puxam para lados contrários.", "João está sendo puxado",
+  Q(S(210, cx(96, 12, 108, 44, "João", AM) + L("M96 62C70 76 60 92 58 108") + L("M204 62C230 76 240 92 242 108", "azul") + cx(4, 114, 128, 56, "Lado dele", CO, "ficar com o relógio") + cx(168, 114, 128, 56, "Lado de todos", VE, "decidir com justiça") + M(150, 200, "nome disso: conflito de interesses"))),
+  P("Conflito é o confronto entre o interesse público e o privado."), P("<b>Lei 12.813/2013, art. 3º, I</b>"), bt("E a regra?")),
+ t("A regra em perguntas", "A lei vira um caminho de sim ou não.", "Duas perguntas resolvem",
+  Q(S(290, cx(20, 4, 260, 54, "Quem deu quer algo dele?", LI, "tem interesse na decisão") + L("M150 64V96") + M(164, 86, "sim", "", "start") + cx(20, 102, 260, 54, "Passa do limite permitido?", LI, "o limite está no regulamento") + L("M150 162V194") + M(164, 184, "sim", "", "start") + cx(20, 200, 260, 54, "Não pode aceitar", CO, "art. 5º, VI") + M(150, 280, "mesmo sem dar prejuízo!"))),
+  P("<b>Pulo do gato:</b> o conflito existe mesmo que ninguém perca dinheiro (art. 4º, § 2º)."), bt("Agora eu tento")),
+ t("Decida você", "Um caso novo, com o mesmo caminho ao lado.", "Bia pode aceitar a viagem?",
+  Q(S(216, cx(4, 6, 116, 54, "Empresa", LI, "pediu licença") + L("M124 33H170") + M(147, 78, "viagem de férias") + cx(176, 6, 120, 54, "Bia", AM, "decide a licença") + `<rect x="20" y="86" width="260" height="40" rx="10" fill="${VE}"/>` + T(150, 111, "Quer algo dela? sim") + `<rect x="20" y="136" width="260" height="40" rx="10" fill="${VE}"/>` + T(150, 161, "Passa do limite? sim") + M(150, 204, "siga o caminho até o fim"))),
+  P("A empresa quer pagar uma viagem de férias para Bia."), `<div class="opc"><div>Pode</div><div>Não pode</div></div>`),
+ real("etica", "Dois caminhos que a questão misturou.", Q(S(168, cx(4, 8, 128, 50, "Comissão", AM, "de ética") + L("M68 64V96") + cx(14, 102, 108, 42, "censura", VE) + cx(168, 8, 128, 50, "Processo", LI, "disciplinar") + L("M232 64V96", "azul") + cx(164, 102, 132, 62, "advertência", LI, "até demissão"))), "A comissão de ética só aplica censura. As outras penas vêm do processo disciplinar.")],
+
+["adm", "Direito administrativo", "O jeito: duelo. Nomes parecidos lado a lado, com linha do tempo.",
+ abre("O que é direito administrativo?","São as regras de como o governo age: o que pode, o que não pode e como corrige um erro.","Para o governo não fazer o que quiser com as pessoas.","Nada. Começamos do zero.","Ver um exemplo"),
+ t("O que é um ato", "Um exemplo antes do nome.", "Ana quer abrir uma padaria",
+  Q(S(276, cx(60, 4, 180, 46, "Ana pede a licença", AM) + L("M150 56V86") + cx(40, 92, 220, 54, "A prefeitura decide", LI, "e assina a licença") + L("M150 152V182") + cx(60, 188, 180, 46, "Ana pode abrir", VE) + M(150, 266, "essa decisão é um ato administrativo"))),
+  P("A administração decide, e a vida de alguém muda."), bt("E se der problema?")),
+ t("Três saídas", "Cada pergunta leva a um nome.", "O ato tem defeito?",
+  Q(S(300, cx(80, 2, 140, 42, "É ilegal?", LI) + L("M112 50C90 62 76 74 72 92") + M(58, 66, "sim") + L("M188 50C210 62 226 74 232 92", "azul") + M(248, 66, "não", "azul") + cx(4, 98, 136, 46, "Dá para", LI, "consertar?") + cx(168, 98, 128, 58, "Não convém", CO, "mais? revogar") + L("M46 150V190") + M(24, 176, "sim") + L("M108 150C150 170 170 180 182 194") + M(184, 172, "não") + cx(4, 196, 116, 46, "Convalidar", VE) + cx(150, 196, 130, 46, "Anular", AM) + M(4, 268, "conserta sem", "", "start") + M(4, 288, "prejudicar ninguém", "", "start"))),
+  P("Ilegal se <b>anula</b> ou se conserta. Legal que não serve mais se <b>revoga</b>."), bt("Entendi")),
+ t("A seta do tempo", "Dois nomes em latim viram duas direções.", "Volta ou segue?",
+  Q(S(236, ln("M10 62H290", "#aab3d0", 4) + c(50, 62, 7, TI) + c(180, 62, 7, TI) + T(50, 88, "ato nasce") + T(180, 88, "anulou") + L("M174 50C146 16 86 16 56 48") + M(118, 16, "volta") + ln("M10 176H290", "#aab3d0", 4) + c(50, 176, 7, TI) + c(180, 176, 7, TI) + T(50, 202, "ato nasce") + T(180, 202, "revogou") + L("M187 164C212 134 250 134 280 164", "azul") + M(234, 134, "segue", "azul") + M(150, 230, ""))),
+  `<table><tr><th>ex <span style="color:#c2371a">t</span>unc</th><th>ex <span style="color:#3142c9">n</span>unc</th></tr><tr><td><b>t</b>raz tudo de volta ao começo</td><td><b>n</b>ão volta: vale daqui para a frente</td></tr><tr><td>anulação</td><td>revogação</td></tr></table>`, bt("Agora eu tento")),
+ real("adm", "A linha do tempo mostra o erro.", Q(S(120, ln("M10 72H290", "#aab3d0", 4) + c(44, 72, 7, TI) + c(170, 72, 7, TI) + T(44, 100, "emissão") + T(170, 100, "revogação") + L("M164 60C134 28 82 28 50 58", "duv") + X(107, 38) + L("M177 60C204 32 246 32 278 60", "azul"))), "Revogar não volta no tempo. Vale daqui para a frente (ex nunc).")],
+
+["dados-pessoais", "Proteção de dados", "O jeito: personagens. Quem é quem, ligado por setas. Vale para LGPD, ECA Digital e Marco Civil.",
+ abre("O que é proteção de dados?","São as regras sobre o que podem fazer com as informações das pessoas.","Para você saber quem usa seus dados e poder reclamar. É o trabalho da ANPD.","Nada. Começamos do zero.","Que dado é esse?"),
+ t("Que dado é esse?", "Separar em potes antes de decorar a lista.", "Três potes",
+  Q(S(300, [["Dado pessoal", "diz quem é você", "nome, CPF, endereço", AM], ["Dado sensível", "pode gerar discriminação", "saúde, religião, biometria", CO], ["Dado anonimizado", "não dá para saber de quem é", "“40% têm mais de 50 anos”", VE]].map(([a, b, d, k], i) => `<rect x="4" y="${4 + i * 98}" width="292" height="86" rx="14" fill="${k}"/>` + T(18, 28 + i * 98, a, "start", "font-size:17px") + T(18, 49 + i * 98, b, "start", "font-weight:400") + M(18, 74 + i * 98, d, "azul", "start")).join(""))),
+  P("<b>Pulo do gato:</b> CPF é pessoal, mas <b>não</b> é sensível."), bt("Entendi")),
+ t("O encarregado", "Ele fica no meio, ligando três lados.", "Quem faz a ponte?",
+  Q(S(286, cx(78, 112, 144, 56, "Encarregado", AM, "canal de conversa") + cx(84, 6, 132, 46, "Controlador", VE) + cx(2, 226, 124, 50, "Titulares", LI, "donos dos dados") + cx(174, 226, 122, 50, "ANPD", LI, "fiscaliza") + `<path class="seta" d="M150 106V60" marker-end="url(#pt)" marker-start="url(#pt)"/><path class="seta" d="M112 174L76 218" marker-end="url(#pt)" marker-start="url(#pt)"/><path class="seta" d="M188 174L224 218" marker-end="url(#pt)" marker-start="url(#pt)"/>` + M(164, 88, "indica", "", "start") + M(150, 204, "conversa"))),
+  P("Ele <b>não decide</b> e não é o operador. Ele faz a comunicação (art. 5º, VIII)."), bt("Entendi")),
+ t("ECA Digital", "Regras novas mostradas na tela de um celular.", "O celular do Léo, 12 anos",
+  Q(S(318, `<rect x="4" y="4" width="92" height="300" rx="18" fill="${TI}"/><rect x="11" y="16" width="78" height="272" rx="9" fill="#eef2fb"/>` + [["idade", "“tenho 18”", "digitar não prova", "art. 9º"], ["conta", "ligada à mãe", "até 16 anos", "art. 24"], ["jogo", "caixa surpresa", "proibida", "art. 20"], ["anúncio", "pelo seu perfil", "proibido", "art. 22"]].map(([a, b, d, e], i) => { const y = 24 + i * 67; return `<rect x="17" y="${y}" width="66" height="52" rx="9" fill="${[AM, VE, CO, CO][i]}"/>` + T(50, y + 31, a) + L(`M92 ${y + 26}H116`) + T(124, y + 16, b, "start") + M(124, y + 36, d, "", "start") + T(124, y + 54, e, "start", "font-weight:400;font-size:14px"); }).join(""))),
+  P("São proteções da Lei 15.211/2025 para crianças e adolescentes."), bt("Entendi")),
+ t("Marco Civil", "O caminho da postagem mostra quem só transporta.", "Quem responde pelo post?",
+  Q(S(268, cx(50, 4, 200, 46, "Alguém posta uma ofensa", CO) + L("M150 56V82") + cx(50, 88, 200, 54, "Internet da operadora", VE, "provedor de conexão") + L("M150 148V174") + cx(50, 180, 200, 54, "Rede social", LI, "provedor de aplicação") + M(150, 260, "a operadora só leva, como o carteiro"))),
+  P("Quem dá só a <b>conexão</b> não responde pelo que os outros postam (art. 18). Para a <b>rede social</b>, a regra é outra, com decisão do STF."), bt("Agora eu tento")),
+ real("lgpd", "A definição foi colada no nome errado.", Q(S(150, cx(4, 8, 124, 44, "Encarregado", CO) + cx(4, 96, 124, 44, "Operador", VE) + `<rect x="176" y="40" width="120" height="66" rx="12" fill="${LI}"/>` + T(236, 60, "trata os dados") + T(236, 79, "em nome") + T(236, 98, "do outro") + L("M172 60C156 48 146 40 134 34", "duv") + X(152, 47) + L("M172 90C156 100 146 108 134 114", "azul"))), "Quem trata os dados em nome do controlador é o operador. O encarregado faz a ponte.")],
+
+["nocoes-reg", "Noções de regulação e agências", "O jeito: história em corrente. Uma coisa leva à outra.",
+ abre("O que é uma agência?","É um órgão do governo que cria regras para um setor e fiscaliza. A ANPD é uma.","Para proteger as pessoas onde empresas grandes têm muito poder.","O que é um ato administrativo.","Por que é diferente?"),
+ t("Como nasce uma agência", "A agência é desenhada com seus escudos.", "Por que ela não recebe ordens?",
+  Q(S(306, cx(4, 6, 122, 46, "Ministério", LI) + L("M132 29H168", "duv") + X(150, 29) + cx(174, 6, 122, 46, "Agência", AM) + M(150, 78, "não manda") + ["não é subordinada", "decide sozinha", "diretor com mandato", "cuida do próprio dinheiro"].map((x, i) => `<rect x="30" y="${92 + i * 47}" width="240" height="38" rx="10" fill="${VE}"/>` + T(150, 117 + i * 47, x)).join("") + M(150, 300, "são 4 escudos"))),
+  P("Assim ela pode decidir contra um poderoso sem medo. <b>Lei 13.848/2019, art. 3º</b>"), bt("Entendi")),
+ t("A vida de uma regra", "Um círculo: a regra é estudada antes e conferida depois.", "Antes e depois",
+  Q(S(300, cx(86, 4, 128, 42, "Problema", CO) + L("M220 28C250 36 262 56 262 80") + cx(190, 88, 106, 54, "AIR", AM, "estuda antes") + L("M250 148C246 172 236 186 222 196") + cx(156, 202, 130, 54, "Consulta", LI, "ouve as pessoas") + L("M150 230H128") + cx(14, 202, 108, 54, "Regra", VE, "é publicada") + L("M54 196V150") + cx(4, 88, 112, 54, "ARR", AM, "confere depois") + L("M40 82C42 54 56 36 80 28") + M(150, 122, "gira") + M(150, 288, "AIR antes · ARR depois"))),
+  P("<b>Pulo do gato:</b> <b>I</b> de impacto vem no início. <b>R</b> de resultado vem depois da regra."), bt("Agora eu tento")),
+ real("nreg", "A seta mostra quem tem o poder.", Q(S(152, cx(80, 4, 140, 46, "Agência", AM) + L("M110 56C80 68 62 78 54 92") + L("M150 56V92") + L("M190 56C220 68 238 78 246 92") + cx(2, 98, 94, 42, "fiscaliza", VE) + cx(104, 98, 92, 42, "proíbe", VE) + cx(204, 98, 94, 42, "multa", VE))), "Fiscalizar, proibir e multar são poder de polícia, e a própria agência exerce esse poder.")],
+
+["seguranca", "Segurança: quem entra", "O jeito: a padaria da Ana virou loja na internet. Cada ideia é um problema dela.",
+ abre("O que é segurança da informação?","É cuidar para que a informação não vaze, não seja mexida e não suma.","Para uma empresa funcionar e para ninguém ser prejudicado.","Nada. Começamos do zero.","Entrar na padaria"),
+ t("Três perigos", "Três cenas da mesma loja, cada uma com o seu nome.", "O que pode dar errado?",
+  Q(S(318, [["Um curioso viu os clientes", "confidencialidade", "só vê quem pode", CO], ["Alguém trocou o preço do pão", "integridade", "só muda quem pode", LI], ["O site caiu no sábado", "disponibilidade", "funciona na hora certa", AM]].map(([a, b, d, k], i) => `<rect x="4" y="${4 + i * 112}" width="292" height="36" rx="10" fill="${k}"/>` + T(150, 28 + i * 112, a) + L(`M52 ${44 + i * 112}V${66 + i * 112}`) + M(72, 64 + i * 112, b, "", "start") + T(72, 86 + i * 112, d, "start", "font-weight:400")).join(""))),
+  P("<b>Pulo do gato:</b> junte as iniciais: <b>C I D</b>."), bt("E quem pode entrar?")),
+ t("Duas portas", "Duelo: duas palavras parecidas viram duas portas seguidas.", "Autenticar ou autorizar?",
+  Q(S(270, cx(80, 2, 140, 40, "Beto chega", AM) + L("M150 48V72") + `<rect x="20" y="78" width="260" height="66" rx="12" fill="${LI}"/>` + T(150, 104, "Porta 1: quem é você?") + T(150, 128, "senha, digital, código", "middle", "font-weight:400") + L("M150 150V174") + `<rect x="20" y="180" width="260" height="66" rx="12" fill="${VE}"/>` + T(150, 206, "Porta 2: o que você pode?") + T(150, 230, "vender sim, mudar preço não", "middle", "font-weight:400") + M(150, 265, "primeiro quem, depois o quê"))),
+  `<table><tr><th>autentic<span style="color:#c2371a">ar</span></th><th>autoriz<span style="color:#c2371a">ar</span></th></tr><tr><td>prova que é você</td><td>dá permissão</td></tr></table>`, bt("Entendi")),
+ t("O crachá de visitante", "O crachá anda sozinho. A senha não sai do lugar.", "Um app quer ver a agenda",
+  Q(S(292, cx(4, 6, 126, 58, "Agenda", LI, "tem a senha") + cx(170, 6, 126, 58, "App novo", AM, "quer ver") + cx(87, 226, 126, 58, "Ana", VE, "a dona") + L("M176 220C196 180 214 120 220 72", "azul duv") + M(218, 164, "pediu", "azul", "start") + L("M112 220C88 180 72 120 66 72") + M(74, 164, "deixo ver", "", "end") + ln("M66 100H234", "#aab3d0", 3, 'stroke-dasharray="2 9"') + `<g class="cracha"><rect x="38" y="84" width="58" height="32" rx="7" fill="#fff" stroke="#1a1f45" stroke-width="2.5"/>` + T(67, 105, "crachá", "middle", "font-size:14px") + `</g>`)),
+  P("O app ganha um crachá que abre <b>só a agenda</b>. Nunca vê a senha."), P("Isso é o <b>OAuth 2.0</b>. O crachá é o <b>token</b>."), bt("Agora eu tento")),
+ t("Decida você", "Um caso novo, com a cena montada.", "Onde Caio ficou preso?",
+  Q(S(226, cx(80, 2, 140, 40, "Caio", AM) + L("M150 48V68") + cx(30, 74, 240, 50, "Senha certa", VE, "entrou no sistema") + L("M150 130V150") + cx(30, 156, 240, 50, "Apagar uma venda", CO, "acesso negado"))),
+  P("O sistema sabe quem é Caio, mas não deixa ele apagar vendas."), `<div class="opc"><div>Autenticação</div><div>Autorização</div></div>`),
+ real("oauth", "O crachá mostra qual metade está errada.", Q(S(136, cx(4, 6, 292, 44, "acessa os dados: certo", VE) + cx(4, 78, 292, 44, "expõe a senha: errado", CO) + X(272, 100))), "O app recebe um token, que é o crachá. A senha fica com o serviço da Ana.")],
+
+["ataque", "Segurança: um ataque por dentro", "O jeito: câmera lenta. A mesma linha de código, antes e depois do golpe.",
+ abre("O que é injeção de SQL?","É um golpe em que alguém escreve um comando no lugar de um nome.","Conhecer o golpe serve para fechar a brecha.","SQL é a língua que pede dados ao banco. WHERE quer dizer “onde”.","Ver a tela de login"),
+ t("O login normal", "Primeiro o uso certo, para o golpe fazer sentido.", "O que o site pergunta ao banco",
+  Q(S(128, `<rect x="20" y="4" width="260" height="38" rx="9" fill="${AM}"/>` + T(150, 28, "nome: ana") + `<rect x="20" y="52" width="260" height="38" rx="9" fill="${LI}"/>` + T(150, 76, "senha: 1234") + L("M150 94V122"))),
+  cod(["<i>SELECT</i> * <i>FROM</i> clientes"], ["<i>WHERE</i>"], ["nome='ana' <i>AND</i> senha='1234'", "on"]),
+  P("O site cola o que foi digitado <b>dentro</b> da pergunta."), P("<b>AND</b> quer dizer “e”: os dois precisam bater."), bt("E se digitar outra coisa?")),
+ t("O golpe em câmera lenta", "O risco passa sozinho por cima do que o banco deixa de ler.", "Dois tracinhos mudam tudo",
+  Q(S(94, `<rect x="20" y="4" width="260" height="38" rx="9" fill="${CO}"/>` + T(150, 28, "nome: ana'--") + M(76, 78, "a aspa fecha") + M(218, 78, "-- para a leitura", "azul"))),
+  `<div class="cod golpe">${`<span><i>SELECT</i> * <i>FROM</i> clientes</span><span><i>WHERE</i></span><span class="on">nome='ana'<u>--</u><em>' AND senha='x'</em></span>`}</div>`,
+  P("Em SQL, <b>--</b> começa um comentário. O resto da linha é ignorado."), P("A pergunta da senha <b>sumiu</b>. O golpista entra como Ana."), bt("Como se defende?")),
+ t("A defesa", "O valor vai numa caixa separada do comando.", "Nome é nome, comando é comando",
+  Q(S(214, cx(20, 4, 260, 48, "nome = ? e senha = ?", LI) + M(150, 78, "a pergunta vai pronta") + L("M150 88V110") + `<rect x="50" y="116" width="200" height="52" rx="11" fill="#fff" stroke="#0a7a68" stroke-width="3.5"/>` + T(150, 147, "ana'--") + M(150, 194, "aqui dentro é só texto", "azul"))),
+  P("O banco procura alguém chamado <b>ana'--</b>. Não existe, então ninguém entra."), P("Isso se chama <b>consulta parametrizada</b>."), bt("Agora eu tento")),
+ t("Ache a brecha", "A pessoa escolhe o pedaço que o banco não lê.", "Onde o banco para de ler?",
+  `<div class="cod"><span>nome='rui'-- ' AND senha='9'</span></div>`,
+  Q(S(150, cx(4, 6, 292, 38, "1   nome='rui'", LI) + cx(4, 56, 292, 38, "2   --", LI) + cx(4, 106, 292, 38, "3   AND senha='9'", LI))),
+  P("Toque no pedaço em que a leitura para."), `<div class="opc" style="grid-template-columns:1fr 1fr 1fr"><div>1</div><div>2</div><div>3</div></div>`),
+ real("sql", "Desta vez a resposta é CERTO.", `<div class="cod" style="white-space:normal;word-break:break-all;font-size:14.5px;padding:10px">http://prova.com/busca?username=admin'--</div>` + Q(S(96, cx(4, 4, 120, 42, "admin'", AM) + cx(132, 4, 44, 42, "--", CO) + `<rect x="184" y="4" width="112" height="42" rx="12" fill="#eef2fb"/>` + T(240, 30, "o resto", "middle", "opacity:.55") + ln("M200 25H280", "#c2371a", 4) + M(154, 78, "daqui em diante, nada é lido"))), "O -- abre um comentário em SQL. A prova mostrava antes uma busca por nome feita em PHP.")],
+
+["redes", "Redes", "O jeito: uma viagem. Um pedido de pão sai do celular e vai até o servidor da loja.",
+ abre("O que é uma rede?","São aparelhos ligados que trocam mensagens.","Para um pedido feito no celular chegar até a loja da Ana.","O que é um site e um servidor: o computador que guarda o site.","Seguir o pedido"),
+ t("O nome vira número", "O caminho em três passos, com a lista telefônica no meio.", "Onde fica paodaana.com?",
+  Q(S(270, cx(4, 100, 92, 56, "Celular", AM) + cx(190, 6, 106, 56, "DNS", LI, "a lista") + cx(190, 200, 106, 56, "Servidor", VE, "a loja") + L("M60 94C70 50 120 28 184 28") + M(56, 22, "1 pergunta") + L("M190 68C160 92 130 106 102 112", "azul") + M(212, 134, "2 é o 203.0.113.12", "azul") + L("M70 162C90 210 130 230 184 230") + M(64, 252, "3 vai até lá"))),
+  P("Gente guarda nome. Máquina usa número, o <b>endereço IP</b>. O <b>DNS</b> troca um pelo outro."), bt("E a mensagem?")),
+ t("Um envelope dentro do outro", "Caixas encaixadas, como bonecas russas.", "O pedido vai embrulhado",
+  Q(S(280, `<rect x="4" y="4" width="292" height="268" rx="16" fill="${CO}"/>` + T(150, 28, "acesso à rede: cabo ou Wi-Fi") + `<rect x="24" y="42" width="252" height="216" rx="14" fill="${AM}"/>` + T(150, 66, "internet: IP, o endereço") + `<rect x="44" y="80" width="212" height="164" rx="13" fill="${LI}"/>` + T(150, 104, "transporte: TCP ou UDP") + `<rect x="64" y="118" width="172" height="112" rx="12" fill="${VE}"/>` + T(150, 146, "aplicação") + T(150, 170, "HTTP, HTTPS, DNS", "middle", "font-weight:400") + M(150, 204, "2 pães, por favor"))),
+  P("São as 4 camadas do <b>TCP/IP</b>. O que você usa fica <b>no centro</b>."), bt("Entendi")),
+ t("Conferir ou só mandar", "Duelo de entregadores. O pacote 2 se perdeu nos dois.", "TCP ou UDP?",
+  Q(S(286, T(4, 20, "TCP confere", "start") + ["1", "2", "3"].map((x, i) => `<rect x="${4 + i * 54}" y="32" width="46" height="40" rx="9" fill="${i === 1 ? "none" : VE}" stroke="${i === 1 ? "#c2371a" : "none"}" stroke-width="2.5" stroke-dasharray="5 5"/>` + T(27 + i * 54, 58, x)).join("") + L("M82 78C100 112 190 112 218 80") + `<rect x="196" y="32" width="46" height="40" rx="9" fill="${VE}"/>` + T(219, 58, "2") + M(150, 126, "faltou o 2: manda de novo") + ln("M10 146H290", "#cfd6ea", 2) + T(4, 174, "UDP segue em frente", "start") + ["1", "2", "3", "4"].map((x, i) => `<rect x="${4 + i * 54}" y="186" width="46" height="40" rx="9" fill="${i === 1 ? "none" : LI}" stroke="${i === 1 ? "#c2371a" : "none"}" stroke-width="2.5" stroke-dasharray="5 5"/>` + T(27 + i * 54, 212, x)).join("") + M(150, 256, "faltou o 2: não volta", "azul") + T(150, 280, "mais leve, sem garantia", "middle", "font-weight:400"))),
+  P("<b>TCP</b>: compra, e-mail, site. <b>UDP</b>: ligação e jogo ao vivo."), bt("E quem vigia?")),
+ t("Três vigias", "Personagens: cada um reage de um jeito ao mesmo suspeito.", "Quem barra e quem só avisa?",
+  Q(S(294, [["Firewall", "segue uma lista de regras", "essa porta não abre", LI], ["IDS", "percebe o ataque", "toca o alarme e só", AM], ["IPS", "percebe o ataque", "e barra na hora", VE]].map(([a, b, d, k], i) => c(30, 34 + i * 100, 13, k, 'stroke="#1a1f45" stroke-width="2.5"') + ln(`M8 ${76 + i * 100}C8 ${50 + i * 100} 52 ${50 + i * 100} 52 ${76 + i * 100}Z`, TI, 2.5, `style="fill:${k}"`) + T(72, 26 + i * 100, a, "start", "font-size:17px") + T(72, 48 + i * 100, b, "start", "font-weight:400") + M(72, 74 + i * 100, d, i === 1 ? "" : "azul", "start")).join(""))),
+  P("<b>Pulo do gato:</b> o <b>P</b> do IPS é de <b>P</b>revenir. O <b>D</b> do IDS é de <b>D</b>etectar."), bt("Agora eu tento")),
+ t("Decida você", "Uma cena nova para usar a ideia.", "Qual entregador é esse?",
+  Q(S(170, ["1", "2", "", "4", "5"].map((x, i) => `<rect x="${8 + i * 58}" y="20" width="50" height="50" rx="9" fill="${x ? LI : "none"}" stroke="${x ? "none" : "#c2371a"}" stroke-width="2.5" stroke-dasharray="5 5"/>` + T(33 + i * 58, 51, x)).join("") + L("M20 100H280", "azul") + M(150, 140, "a conversa não parou", "azul"))),
+  P("Ana está numa chamada de vídeo. Um pedaço falhou, e a imagem seguiu sem ele."), `<div class="opc"><div>TCP</div><div>UDP</div></div>`),
+ real("redes", "O envelope certo resolve.", Q(S(154, `<rect x="4" y="4" width="292" height="142" rx="14" fill="${LI}"/>` + T(150, 32, "transporte: TCP") + `<rect x="44" y="50" width="212" height="82" rx="12" fill="${VE}"/>` + T(150, 78, "aplicação") + M(150, 112, "HTTPS mora aqui"))), "O HTTPS é da camada de aplicação. Ele usa o TCP, que é da camada de transporte.")],
+
+["cripto", "Criptografia", "O jeito: cadeados e chaves. A pergunta é sempre a mesma: quem tem qual chave?",
+ abre("O que é criptografia?","É embaralhar uma mensagem para só a pessoa certa conseguir ler.","Para a senha e o cartão do cliente não viajarem abertos.","Nada. Vamos começar com um truque de criança.","Ver o truque"),
+ t("Pular 3 letras", "Cada letra anda três casas no alfabeto.", "BOLO vira EROR",
+  Q(S(222, ["B", "O", "L", "O"].map((x, i) => `<rect x="${22 + i * 66}" y="4" width="54" height="48" rx="10" fill="${AM}"/>` + T(49 + i * 66, 34, x, "middle", "font-size:20px") + L(`M${49 + i * 66} 58V100`) + `<rect x="${22 + i * 66}" y="108" width="54" height="48" rx="10" fill="${LI}"/>` + T(49 + i * 66, 138, ["E", "R", "O", "R"][i], "middle", "font-size:20px")).join("") + M(150, 184, "a chave é o 3") + M(150, 210, "para ler, volte 3 letras", "azul"))),
+  P("Quem sabe o 3 fecha e abre. A <b>mesma chave</b> serve para os dois."), P("Nome disso: criptografia <b>simétrica</b>. A mais usada hoje é a <b>AES</b>."), bt("E como mando a chave?")),
+ t("Cadeado aberto", "Beto espalha cadeados, mas só ele tem a chave.", "Duas chaves em vez de uma",
+  Q(S(292, cx(4, 8, 104, 52, "Ana", AM, "quer escrever") + cx(192, 8, 104, 52, "Beto", VE, "vai ler") + L("M186 34H116", "azul") + M(150, 22, "cadeado", "azul") + `<rect x="98" y="106" width="104" height="72" rx="12" fill="${LI}"/>` + ln("M122 106V90C122 62 178 62 178 90V106", TI, 6) + T(150, 148, "mensagem") + L("M50 66C52 110 66 134 92 140") + M(44, 160, "tranca") + L("M208 140C234 134 246 110 246 66", "azul") + M(252, 160, "só ele abre", "azul") + cx(4, 214, 140, 64, "Pública", LI, "todos têm: tranca") + cx(156, 214, 140, 64, "Privada", AM, "só o dono: abre"))),
+  P("Trancou com a <b>pública</b> do Beto, só a <b>privada</b> do Beto abre. É a <b>assimétrica</b>, como a <b>RSA</b>."), bt("Entendi")),
+ t("Esconder ou assinar", "As mesmas chaves, em sentidos opostos.", "A seta muda de lado",
+  Q(S(250, T(4, 20, "Esconder: só Beto lê", "start") + cx(4, 32, 132, 56, "pública", LI, "de quem recebe") + L("M142 60H162") + cx(168, 32, 128, 56, "privada", AM, "de quem recebe") + ln("M10 118H290", "#cfd6ea", 2) + T(4, 148, "Assinar: foi Ana mesmo", "start") + cx(4, 160, 132, 56, "privada", AM, "de quem envia") + L("M142 188H162") + cx(168, 160, 128, 56, "pública", LI, "de quem envia") + M(150, 242, "só Ana assina, todos conferem"))),
+  P("<b>Pulo do gato:</b> pergunte <b>quem deve conseguir fazer isso?</b> Se é uma pessoa só, usa a privada dela."), bt("E o tal do hash?")),
+ t("A impressão digital do arquivo", "Uma máquina: entra qualquer tamanho, sai sempre o mesmo.", "O que é hash?",
+  Q(S(262, cx(4, 6, 134, 46, "pao", AM) + cx(162, 6, 134, 46, "pão", AM) + L("M71 58V84") + L("M229 58V84") + `<path d="M20 92H280L236 148H64Z" fill="${LI}" stroke="#1a1f45" stroke-width="2.5" stroke-linejoin="round"/>` + T(150, 126, "máquina SHA-256") + L("M96 154V180") + L("M204 154V180") + `<rect x="4" y="188" width="134" height="40" rx="9" fill="${VE}"/>` + T(71, 214, "7b2b3784…") + `<rect x="162" y="188" width="134" height="40" rx="9" fill="${VE}"/>` + T(229, 214, "582d4c1c…") + M(150, 254, "um til mudou tudo"))),
+  P("Hash <b>não volta</b>: não dá para tirar o texto dele. Serve para saber se algo mudou."), bt("Agora eu tento")),
+ t("Decida você", "A pergunta do pulo do gato resolve.", "Com qual chave Ana tranca?",
+  Q(S(150, cx(4, 44, 104, 56, "Ana", AM, "envia") + cx(192, 44, 104, 56, "Beto", VE, "recebe") + L("M114 72H186") + M(150, 30, "um segredo") + M(150, 136, "só Beto pode ler", "azul"))),
+  P("Quem deve conseguir abrir? Só o Beto."), `<div class="opc"><div>Pública do Beto</div><div>Privada da Ana</div></div>`),
+ real("cripto", "A questão usou uma chave só.", Q(S(120, cx(4, 8, 128, 50, "privada", CO, "tranca") + L("M138 33H162") + cx(168, 8, 128, 50, "a mesma", CO, "abre") + X(150, 74) + M(150, 110, "isso é a simétrica"))), "Na assimétrica, o que uma chave do par fecha, a outra abre. Usar a mesma é simétrica.")],
+
+["malware", "Vírus e engenharia reversa", "O jeito: investigação. Primeiro as fichas dos suspeitos, depois o interrogatório.",
+ abre("O que é malware?","É todo programa feito para causar dano. Vírus é só um dos tipos.","Para reconhecer o ataque e saber como parar.","O que é um programa e um arquivo.","Abrir as fichas"),
+ t("Quatro suspeitos", "Fichas com rosto: cada um pelo que faz.", "Quem fez isso?",
+  Q(S(330, [["Vírus", "gruda num", "arquivo", CO], ["Worm", "anda sozinho", "pela rede", LI], ["Trojan", "finge que é", "útil", AM], ["Ransomware", "tranca e", "cobra resgate", VE]].map(([a, b, d, k], i) => { const x = 4 + (i % 2) * 150, y = 4 + (i >> 1) * 164; return `<rect x="${x}" y="${y}" width="142" height="154" rx="14" fill="${k}"/>` + c(x + 71, y + 40, 24, "#fff", 'stroke="#1a1f45" stroke-width="2.5"') + (i === 2 ? ln(`M${x + 50} ${y + 34}H${x + 92}`, TI, 9) : c(x + 62, y + 36, 3.5, TI) + c(x + 80, y + 36, 3.5, TI)) + ln(i === 2 ? `M${x + 60} ${y + 50}Q${x + 71} ${y + 58} ${x + 82} ${y + 50}` : `M${x + 60} ${y + 53}Q${x + 71} ${y + 45} ${x + 82} ${y + 53}`, TI, 2.5) + T(x + 71, y + 90, a, "middle", "font-size:17px") + T(x + 71, y + 114, b, "middle", "font-weight:400") + T(x + 71, y + 134, d, "middle", "font-weight:400"); }).join(""))),
+  P("<b>Trojan</b> vem do cavalo de Troia: um presente com gente dentro."), bt("Vírus e worm não são iguais?")),
+ t("Quem precisa do clique", "Os computadores vão acendendo sozinhos na segunda linha.", "Vírus espera. Worm anda.",
+  Q(S(270, T(4, 20, "Vírus", "start") + cx(4, 32, 90, 46, "arquivo", CO) + L("M100 55H122") + cx(128, 32, 70, 46, "clique", AM) + L("M204 55H226") + cx(232, 32, 64, 46, "ataca", CO) + M(163, 104, "sem clique, fica parado") + ln("M10 124H290", "#cfd6ea", 2) + T(4, 154, "Worm", "start") + [0, 1, 2, 3].map(i => `<g class="acende" style="animation-delay:${i * .7}s"><rect x="${4 + i * 76}" y="168" width="60" height="44" rx="8" fill="${LI}" stroke="#1a1f45" stroke-width="2"/>` + ln(`M${20 + i * 76} 222H${48 + i * 76}`, TI, 3) + `</g>` + (i < 3 ? L(`M${67 + i * 76} 190H${76 + i * 76}`) : "")).join("") + M(150, 256, "pula de um para o outro", "azul"))),
+  P("O worm usa uma falha da rede e <b>não precisa de ninguém</b>."), bt("E como se escondem?")),
+ t("Três disfarces", "Foi o tema da prova escrita da PF em 2025.", "Como ele foge do antivírus",
+  Q(S(306, [["Polimórfico", "troca de roupa a cada cópia", AM], ["Fileless", "não deixa arquivo no disco", LI], ["Ofuscado", "o código vem embaralhado", CO]].map(([a, b, k], i) => cx(4, 4 + i * 102, 292, 56, a, k, b) + [`<g>${[0, 1, 2].map(j => `<rect x="${84 + j * 48}" y="68" width="${26 + j * 5}" height="22" rx="${j * 5}" fill="${[CO, VE, LI][j]}" stroke="#1a1f45" stroke-width="2"/>`).join("")}</g>`, M(150, 186, "vive só na memória", "azul"), M(150, 290, "a = x9$k; b = a^7f")][i]).join(""))),
+  P("O antivírus simples procura um rosto conhecido. O disfarce muda o rosto."), bt("Como investigar?")),
+ t("Raio-X ou aquário", "Duas formas de olhar o mesmo bicho.", "Estática ou dinâmica?",
+  Q(S(290, T(74, 18, "Estática") + `<rect x="6" y="30" width="136" height="130" rx="12" fill="#171b38"/>` + [0, 1, 2, 3].map(i => ln(`M22 ${54 + i * 26}H${[110, 84, 122, 70][i]}`, ["#ffd04a", "#8fe0d0", "#c3ccff", "#ffd04a"][i], 6)).join("") + M(74, 188, "lê sem ligar") + T(226, 18, "Dinâmica") + `<rect x="158" y="30" width="136" height="130" rx="12" fill="#dff4fb" stroke="#0a7a68" stroke-width="4"/>` + `<g class="nada">` + c(204, 96, 18, CO, 'stroke="#1a1f45" stroke-width="2.5"') + c(198, 92, 3, TI) + c(210, 92, 3, TI) + ln("M197 105Q204 99 211 105", TI, 2.5) + `</g>` + M(226, 188, "liga e observa", "azul") + T(226, 214, "no sandbox", "middle", "font-weight:400") + ln("M10 234H290", "#cfd6ea", 2) + M(150, 264, "estátua não se mexe"))),
+  P("<b>Sandbox</b> é o aquário: o programa roda preso, sem atingir o resto."), bt("Agora eu tento")),
+ t("Decida você", "Uma cena do trabalho de verdade.", "Que análise é essa?",
+  Q(S(176, cx(60, 4, 180, 46, "Programa suspeito", CO) + L("M150 56V78") + cx(30, 84, 240, 52, "Lê o código", LI, "e não abre o programa") + M(150, 166, "ele ficou desligado"))),
+  P("A perita usa um <b>descompilador</b>, que transforma o programa de volta em código legível."), `<div class="opc"><div>Estática</div><div>Dinâmica</div></div>`),
+ real("malware", "A definição foi trocada.", Q(S(112, cx(4, 6, 128, 46, "estática", AM) + L("M138 29H162", "azul") + cx(168, 6, 128, 46, "sem rodar", VE) + cx(4, 62, 128, 46, "dinâmica", LI) + L("M138 85H162", "azul") + cx(168, 62, 128, 46, "rodando", VE))), "Executar em sandbox e olhar o comportamento é análise dinâmica.")],
+
+["forense", "Investigação digital", "O jeito: cena do crime. Nada é tocado antes de ser copiado.",
+ abre("O que é investigação digital?","É achar e guardar provas em computadores e celulares. O nome técnico é forense digital.","Para provar o que aconteceu sem que ninguém possa duvidar da prova.","O que é hash, a impressão digital do arquivo, de Criptografia.","Entrar na cena"),
+ t("Apagar não apaga", "A etiqueta some, mas a gaveta continua cheia.", "Para onde foi o arquivo?",
+  Q(S(280, T(76, 18, "índice") + T(226, 18, "disco") + ["foto", "notas", "contrato"].map((x, i) => `<rect x="4" y="${30 + i * 62}" width="136" height="44" rx="9" fill="${i === 2 ? "none" : AM}" stroke="${i === 2 ? "#c2371a" : "none"}" stroke-width="2.5" stroke-dasharray="6 5"/>` + T(72, 57 + i * 62, i === 2 ? "apagado" : x) + (i === 2 ? "" : L(`M146 ${52 + i * 62}H168`)) + `<rect x="174" y="${30 + i * 62}" width="122" height="44" rx="9" fill="${i === 2 ? VE : LI}"/>` + T(235, 57 + i * 62, x)).join("") + L("M235 236V204", "azul") + M(150, 254, "o conteúdo ainda está aqui", "azul"))),
+  P("Em geral, só some quando <b>outro arquivo</b> ocupa o lugar. Por isso ninguém usa o computador antes do perito."), bt("Então o que fazer primeiro?")),
+ t("Quatro passos na ordem", "Uma trilha com os pés no caminho certo.", "Olhar fica por último",
+  Q(S(330, [["1 Isolar", "ninguém mexe", CO], ["2 Copiar", "cópia exata, bit a bit", LI], ["3 Conferir", "o hash das duas é igual?", AM], ["4 Analisar", "só a cópia", VE]].map(([a, b, k], i) => cx(i % 2 ? 76 : 4, 2 + i * 84, 220, 54, a, k, b) + (i < 3 ? L(i % 2 ? `M130 ${60 + i * 84}C126 ${70 + i * 84} 120 ${74 + i * 84} 116 ${80 + i * 84}` : `M170 ${60 + i * 84}C174 ${70 + i * 84} 180 ${74 + i * 84} 184 ${80 + i * 84}`) : "")).join(""))),
+  P("O original fica <b>lacrado</b>. Se algo der errado, faz outra cópia."), bt("Entendi")),
+ t("A corrente", "Cada elo é uma pessoa. O elo que falta estraga tudo.", "Por onde a prova passou?",
+  Q(S(210, ["policial", "perita", "?", "juiz"].map((x, i) => `<rect x="${2 + i * 76}" y="30" width="68" height="48" rx="22" fill="${x === "?" ? "none" : [AM, LI, "", VE][i]}" stroke="${x === "?" ? "#c2371a" : "#1a1f45"}" stroke-width="3" ${x === "?" ? 'stroke-dasharray="5 5"' : ""}/>` + T(36 + i * 76, 59, x)).join("") + T(36, 102, "10h", "middle", "font-weight:400") + T(112, 102, "14h", "middle", "font-weight:400") + T(264, 102, "dia 9", "middle", "font-weight:400") + L("M188 146V88") + M(170, 168, "com quem ficou?") + M(150, 198, "a prova perde força"))),
+  P("Anotar <b>quem</b> pegou, <b>quando</b> e <b>para quê</b> é a <b>cadeia de custódia</b>."), bt("Agora eu tento")),
+ t("Decida você", "Compare os dois códigos com calma.", "Pode confiar na cópia?",
+  `<div class="cod"><span>original  6152c1b7c99a</span><span>cópia     fba03a263edb</span></div>`,
+  Q(S(100, cx(4, 6, 132, 46, "Original", AM) + L("M142 29H162") + cx(168, 6, 128, 46, "Cópia", LI) + M(150, 84, "são a mesma coisa?"))),
+  P("A perita tirou o hash do disco original e o da cópia."), `<div class="opc"><div>Sim</div><div>Não</div></div>`),
+ real("forense", "Só de olhar, já mexeu.", Q(S(126, cx(4, 6, 130, 50, "Abriu", CO, "o original") + L("M140 31H162") + cx(168, 6, 128, 50, "Mudou", CO, "a data de acesso") + M(150, 88, "a prova já não é") + M(150, 110, "a mesma de antes"))), "Abrir direto no original pode alterar dados. Primeiro a cópia, depois o exame.")],
+
+["nuvem", "Computação em nuvem", "O jeito: quem cuida do quê. As mesmas camadas, pintadas por dono.",
+ abre("O que é nuvem?","É usar o computador de outra empresa pela internet e pagar pelo uso.","Para a loja da Ana crescer sem comprar máquinas.","O que é servidor e sistema operacional, como Windows ou Linux.","Ir para a cozinha"),
+ t("Três jeitos de ter bolo", "Antes da sigla, a cozinha.", "Quanto trabalho você quer?",
+  Q(S(300, [["Alugar a cozinha", "você cozinha tudo", "IaaS", CO], ["Alugar com ajudante", "você só traz a receita", "PaaS", AM], ["Comprar o bolo pronto", "você só come", "SaaS", VE]].map(([a, b, s, k], i) => `<rect x="4" y="${4 + i * 100}" width="206" height="68" rx="12" fill="${k}"/>` + T(107, 32 + i * 100, a) + T(107, 56 + i * 100, b, "middle", "font-weight:400") + L(`M216 ${38 + i * 100}H236`) + M(268, 44 + i * 100, s)).join(""))),
+  P("Quanto mais para baixo, <b>menos trabalho</b> e menos controle."), bt("Trocar bolo por servidor")),
+ t("Quem cuida de cada camada", "A linha entre você e o provedor vai subindo.", "Pinte por dono",
+  Q(S(270, ["IaaS", "PaaS", "SaaS"].map((s, j) => T(122 + j * 72, 18, s) + [0, 1, 2, 3].map(i => `<rect x="${90 + j * 72}" y="${28 + i * 48}" width="64" height="40" rx="8" fill="${i < [2, 1, 0][j] ? AM : LI}"/>`).join("")).join("") + ["aplicativo", "sistema", "máquina", "prédio"].map((x, i) => T(2, 53 + i * 48, x, "start", "font-weight:400")).join("") + `<rect x="30" y="232" width="20" height="20" rx="5" fill="${AM}"/>` + T(58, 248, "você", "start") + `<rect x="140" y="232" width="20" height="20" rx="5" fill="${LI}"/>` + T(168, 248, "provedor", "start"))),
+  P("No <b>IaaS</b>, o sistema operacional é seu. No <b>PaaS</b>, só o aplicativo. No <b>SaaS</b>, você só usa."), bt("Entendi")),
+ t("De quem é a nuvem", "Quatro meios de transporte.", "Ônibus, carro ou os dois?",
+  Q(S(306, [["Pública", "ônibus: qualquer um usa", LI], ["Privada", "carro: só uma empresa", AM], ["Comunitária", "van: um grupo parecido", VE], ["Híbrida", "carro e ônibus juntos", CO]].map(([a, b, k], i) => cx(40, 2 + i * 76, 256, 56, a, k, b) + `<rect x="2" y="${16 + i * 76}" width="${[30, 24, 28, 30][i]}" height="18" rx="5" fill="${k}" stroke="#1a1f45" stroke-width="2.5"/>` + c(10, 38 + i * 76, 4, TI) + c(24, 38 + i * 76, 4, TI)).join(""))),
+  P("Híbrida é a <b>mistura</b> de duas ou mais."), bt("E o contêiner?")),
+ t("Casa ou apartamento", "Duas construções, vistas de lado.", "Máquina virtual e contêiner",
+  Q(S(276, T(72, 18, "Máquina virtual") + T(226, 18, "Contêiner") + [0, 1].map(i => `<rect x="${4 + i * 70}" y="34" width="64" height="44" rx="8" fill="${AM}"/>` + T(36 + i * 70, 61, "app") + `<rect x="${4 + i * 70}" y="84" width="64" height="58" rx="8" fill="${CO}"/>` + T(36 + i * 70, 108, "sistema") + T(36 + i * 70, 128, "próprio", "middle", "font-weight:400") + `<rect x="${162 + i * 70}" y="34" width="64" height="44" rx="8" fill="${AM}"/>` + T(194 + i * 70, 61, "app")).join("") + `<rect x="162" y="84" width="134" height="58" rx="8" fill="${VE}"/>` + T(229, 108, "um núcleo só") + T(229, 128, "dividido", "middle", "font-weight:400") + `<rect x="4" y="150" width="292" height="40" rx="8" fill="${LI}"/>` + T(150, 175, "computador") + M(72, 220, "casa: pesada") + M(72, 240, "e separada") + M(228, 220, "prédio: leve", "azul") + M(228, 240, "e rápido", "azul"))),
+  P("<b>Docker</b> cria os contêineres. <b>Kubernetes</b> organiza muitos deles."), bt("Agora eu tento")),
+ t("Decida você", "Volte à cozinha para responder.", "O que Ana deve contratar?",
+  Q(S(170, cx(40, 4, 220, 50, "Código do site", AM, "Ana cuida") + cx(40, 60, 220, 50, "Sistema operacional", LI, "ela não quer cuidar") + M(150, 146, "qual das três cozinhas?"))),
+  P("Ana quer colocar o site dela no ar e não quer mexer em servidor."), `<div class="opc" style="grid-template-columns:1fr 1fr 1fr"><div>IaaS</div><div>PaaS</div><div>SaaS</div></div>`),
+ real("nuvem", "A coluna do IaaS confirma.", Q(S(146, [["aplicativo", AM], ["sistema operacional", AM], ["servidor, disco e rede", LI]].map(([a, k], i) => `<rect x="4" y="${4 + i * 48}" width="200" height="40" rx="9" fill="${k}"/>` + T(104, 29 + i * 48, a)).join("") + M(212, 54, "cliente", "", "start") + M(212, 130, "provedor", "azul", "start"))), "É a cozinha alugada: a estrutura vem pronta, e o sistema operacional é por sua conta.")],
+
+["governanca", "Governança e leis de TI", "O jeito: relógio e calendário. O que muda de uma regra para a outra é o prazo.",
+ abre("O que é governança de TI?","São as regras para a tecnologia servir à empresa e cumprir a lei.","Para saber quem faz o quê, e em quanto tempo, quando algo dá errado.","O que é dado pessoal, que você viu em Proteção de dados.","Começar"),
+ t("A goteira", "Uma cena de casa explica dois nomes do ITIL.", "Incidente ou problema?",
+  Q(S(270, ln("M20 70L150 10L280 70", TI, 5) + X(186, 30) + `<g class="pinga"><path d="M186 60C178 74 176 84 186 86C196 84 194 74 186 60Z" fill="#3142c9"/></g>` + `<path d="M158 156H214L206 190H166Z" fill="${LI}" stroke="#1a1f45" stroke-width="2.5"/>` + M(60, 112, "o furo é o") + M(60, 132, "problema") + L("M84 94C110 66 140 44 168 34") + M(74, 178, "a água é o", "azul") + M(74, 198, "incidente", "azul") + L("M118 182H148", "azul") + cx(4, 220, 142, 46, "balde", LI, "resolve agora") + cx(154, 220, 142, 46, "telhado", AM, "resolve a causa"))),
+  P("<b>ITIL 4</b> reúne boas práticas para cuidar de serviços de TI. Não é lei."), bt("E o que é lei?")),
+ t("Quem guarda o quê", "Barras de tempo: o comprimento é o prazo.", "Marco Civil: dois registros",
+  Q(S(260, T(4, 20, "Quem dá a internet", "start") + `<rect x="4" y="30" width="284" height="42" rx="9" fill="${AM}"/>` + T(146, 57, "conexão: 1 ano") + T(4, 110, "Quem tem o site ou o app", "start") + `<rect x="4" y="120" width="142" height="42" rx="9" fill="${VE}"/>` + T(75, 147, "acesso: 6 meses") + ln("M4 182H288", TI, 3) + ln("M4 176V188M146 176V188M288 176V188", TI, 3) + T(4, 208, "hoje", "start", "font-weight:400") + T(146, 208, "6 meses", "middle", "font-weight:400") + T(294, 208, "1 ano", "end", "font-weight:400") + M(150, 244, "o app guarda metade do tempo"))),
+  P("<b>Pulo do gato:</b> quem dá a internet é <b>proibido</b> de guardar quais sites você abriu (art. 14)."), P("<b>Lei 12.965/2014, arts. 13 a 15</b>"), bt("E se vazar?")),
+ t("Precisa avisar?", "Duas perguntas levam à resposta.", "Vazou. E agora?",
+  Q(S(296, cx(20, 4, 260, 54, "Atingiu dados pessoais?", LI) + L("M150 64V90") + M(166, 82, "sim", "", "start") + cx(20, 96, 260, 56, "Pode causar risco ou dano?", LI, "precisa ser relevante") + L("M150 158V184") + M(166, 176, "sim", "", "start") + cx(20, 190, 260, 56, "Avisar a ANPD e as pessoas", CO, "em até 3 dias úteis") + M(150, 278, "senha, saúde, criança: atenção!"))),
+  P("<b>Resolução CD/ANPD 15/2024, arts. 4º a 9º</b>"), bt("Como conto os dias?")),
+ t("O calendário", "O dia em que soube fica fora da conta.", "Soube na quinta. Até quando?",
+  Q(S(206, ["qui", "sex", "sáb", "dom", "seg", "ter"].map((d, i) => T(26 + i * 50, 18, d) + `<rect x="${4 + i * 50}" y="28" width="44" height="54" rx="9" fill="${[AM, VE, "#e6eaf5", "#e6eaf5", VE, CO][i]}"/>` + T(26 + i * 50, 62, ["", "1", "", "", "2", "3"][i], "middle", "font-size:20px")).join("") + M(26, 106, "soube") + M(126, 106, "não contam", "azul") + M(262, 106, "último") + L("M36 126C80 166 220 166 266 124") + M(150, 184, "3 dias úteis"))),
+  P("Sábado e domingo não são dias úteis. Empresa de <b>pequeno porte</b> tem o dobro do prazo."), P("O registro do caso fica guardado por <b>5 anos</b>, no mínimo."), bt("Agora eu tento")),
+ t("Decida você", "O caso completo, com a loja da Ana.", "Quem precisa ser avisado?",
+  Q(S(160, cx(4, 10, 132, 56, "Site da Ana", AM, "foi invadido") + L("M142 38H162") + cx(168, 10, 128, 56, "Senhas", CO, "vazaram") + M(150, 104, "são dados dos clientes") + M(150, 130, "e há risco relevante", "azul"))),
+  P("Volte às duas perguntas: as duas respostas são sim."), `<div class="opc"><div>Só a ANPD</div><div>ANPD e clientes</div></div>`),
+ real("gov", "Guardar isso é justamente o que a lei proíbe.", Q(S(120, cx(4, 6, 138, 50, "Dá a internet", AM) + L("M148 31H166") + cx(172, 6, 124, 50, "conexão", VE, "guarda") + cx(172, 66, 124, 50, "sites abertos", CO, "não pode") + L("M100 62C108 82 130 91 164 91", "duv"))), "Quem dá a conexão não pode guardar os acessos a aplicações nem vigiar o conteúdo (arts. 9º e 14).")],
+
+["python", "Python", "O jeito: código linha a linha, com a memória do computador desenhada ao lado.",
+ abre("O que é Python?","É uma linguagem para dar ordens ao computador, uma linha por vez.","Para mexer em muitos dados sem fazer tudo à mão.","Nada de programação. Você tem TI, então vai ser rápido.","Primeira ordem"),
+ t("Uma lista é uma fila de caixas", "O código em cima, o que ele faz embaixo.", "Pôr mais um na fila",
+  cod(["lanche = [<u>'pão'</u>, <u>'suco'</u>]", "of"], ["lanche.<i>append</i>(<u>'bolo'</u>)", "on"]),
+  Q(S(176, caixas(50, ["pão", "suco", "bolo"], 2) + L("M196 16C188 20 184 30 183 44") + M(204, 22, "entra no fim", "", "start") + M(150, 146, "a contagem começa no zero", "azul") + T(150, 170, "lanche[0] é “pão”"))),
+  P("<b>append</b> põe um item no fim."), bt("Entendi")),
+ t("Rodar com o dedo", "A linha acesa é a que está rodando agora.", "Quanto vale total no fim?",
+  cod(["total = 0", "of"], ["<i>for</i> n <i>in</i> [2, 4, 6]:", "of"], ["    total = total + n", "on"], ["<i>print</i>(total)", "of"]),
+  tab(["volta", "n", "conta", "total"], ["", 1, 2, "0 + 2", "<b>2</b>"], ["on", 2, 4, "2 + 4", "<b>6</b>"], ["no", 3, 6, "?", "?"]),
+  `<p class="mao">a linha de dentro roda 3 vezes</p>`, P("Prova de Python é isto: seguir o código com o dedo e anotar."), bt("Próxima volta")),
+ t("A pegadinha dos dois nomes", "Duas setas chegam à mesma caixa.", "O que aparece na tela?",
+  cod(["a = [1, 2]"], ["b = a", "on"], ["b.<i>append</i>(3)"], ["<i>print</i>(a)"]),
+  Q(S(180, cx(10, 8, 60, 44, "a", AM) + cx(230, 8, 60, 44, "b", AM) + L("M48 58C56 76 70 86 86 94") + L("M252 58C244 76 230 86 214 94") + cx(60, 100, 180, 48, "[1, 2, 3]", LI) + M(150, 172, "é a mesma lista!"))),
+  P("“b = a” não copia. Dá outro nome para a mesma lista. Aparece <b>[1, 2, 3]</b>."), bt("Agora eu tento")),
+ real("py", "Uma muda, a outra não.", Q(S(154, cx(4, 6, 136, 50, "lista [ ]", AM, "pode mudar") + cx(160, 6, 136, 50, "tupla ( )", VE, "não muda") + L("M72 60V94", "duv") + X(72, 74) + L("M228 62V92", "azul") + `<rect x="4" y="98" width="292" height="46" rx="12" fill="${LI}"/>` + T(150, 126, "chave de dicionário"))), "Lista é mutável, por isso não serve como chave. Uma tupla de textos ou números serve.")],
+
+["ia", "Inteligência artificial", "O jeito: a máquina por dentro. Um exemplo entra, passa pelas peças e sai com a resposta.",
+ abre("O que é aprender com dados?","É um programa que descobre o padrão olhando exemplos, sem receber a regra pronta.","Para separar golpe de e-mail normal, prever valores, responder textos.","Média e porcentagem, que você viu em Estatística.","Ver a máquina"),
+ t("Aprender com exemplos", "A máquina vê casos com resposta, depois um sem.", "É golpe ou não é?",
+  Q(S(300, [["“Você ganhou!”", "golpe", CO], ["“Reunião às 10h”", "normal", VE], ["“Clique já!”", "golpe", CO]].map(([a, b, k], i) => `<rect x="4" y="${4 + i * 42}" width="142" height="34" rx="9" fill="#eef2fb"/>` + T(75, 26 + i * 42, a) + `<rect x="152" y="${4 + i * 42}" width="66" height="34" rx="9" fill="${k}"/>` + T(185, 26 + i * 42, b)).join("") + M(262, 58, "já vem") + M(262, 78, "com resposta") .replace('x="262"', 'x="258"').replace("com resposta", "marcado") + L("M110 132V162") + cx(50, 168, 120, 48, "modelo", AM, "acha o padrão") + L("M226 192H176", "azul") + T(262, 188, "“Prêmio") + T(262, 206, "grátis”") + L("M110 222V252") + cx(50, 256, 120, 40, "golpe", CO))),
+  P("Exemplos com resposta: aprendizado <b>supervisionado</b>. Sem resposta, ele só agrupa os parecidos."), bt("Entendi")),
+ t("A rede acende", "Só o caminho usado fica aceso; o resto apaga.", "Por dentro da rede",
+  Q(S(282, (() => { const a = [50, 120, 190], b = [30, 90, 150, 210], d = [85, 155], on = [[0, 1], [0, 2], [2, 1], [2, 2]]; let h = ""; a.forEach((y, i) => b.forEach((z, k) => { const o = on.some(([p, r]) => p === i && r === k); h += ln(`M46 ${y}L150 ${z}`, o ? "#c2371a" : "#d9def0", o ? 4 : 2); })); b.forEach((y, i) => d.forEach((z, k) => { const o = (i === 1 || i === 2) && k === 0; h += ln(`M150 ${y}L250 ${z}`, o ? "#c2371a" : "#d9def0", o ? 4 : 2); })); a.forEach((y, i) => h += c(46, y, 17, i !== 1 ? AM : "#eef2fb", 'stroke="#1a1f45" stroke-width="2"')); b.forEach((y, i) => h += c(150, y, 17, i === 1 || i === 2 ? AM : "#eef2fb", 'stroke="#1a1f45" stroke-width="2"')); d.forEach((y, i) => h += c(250, y, 17, i === 0 ? AM : "#eef2fb", 'stroke="#1a1f45" stroke-width="2"')); return h + T(46, 250, "entrada") + T(150, 250, "camada oculta") + T(250, 250, "saída") + M(250, 58, "golpe") + T(250, 192, "normal", "middle", "font-weight:400") + M(150, 276, "linha grossa = peso maior"); })())),
+  P("Cada linha tem um <b>peso</b>. Treinar é ajustar os pesos até errar menos."), bt("Entendi")),
+ t("Decorou ou aprendeu?", "Duas curvas sobre os mesmos pontos.", "Qual vai melhor na prova?",
+  Q(S(290, [[0, "Decorou", "M22 96C30 40 44 40 52 70C60 110 72 110 80 60C88 20 100 20 108 52C114 76 120 60 126 30", CO, "treino 100%", "novos 60%"], [156, "Aprendeu", "M22 96C50 74 90 52 126 34", VE, "treino 90%", "novos 88%"]].map(([x, n, p, k, a, b]) => `<g transform="translate(${x} 0)"><rect x="4" y="4" width="136" height="116" rx="12" fill="#eef2fb"/>` + ln(p, x ? "#0a7a68" : "#c2371a", 4) + [[22, 96], [52, 70], [80, 60], [108, 52], [126, 30]].map(([u, v]) => c(u, v, 6, TI)).join("") + `<rect x="4" y="130" width="136" height="104" rx="12" fill="${k}"/>` + T(72, 154, n, "middle", "font-size:17px") + T(72, 184, a, "middle", "font-weight:400") + T(72, 212, b) + "</g>").join("") + M(150, 262, "nota boa só no treino? desconfie") + "")),
+  P("Quem decora passa por cima de cada ponto e erra o novo. O nome é <b>sobreajuste</b> (overfitting)."), bt("Entendi")),
+ t("Resposta com fonte", "O modelo consulta documentos antes de falar.", "Por que o chat inventa?",
+  Q(S(296, cx(70, 2, 160, 42, "Sua pergunta", AM) + L("M106 50C78 64 68 76 66 92", "duv") + L("M194 50C222 64 232 76 234 92", "azul") + cx(4, 98, 124, 50, "Só a memória", CO, "responde direto") + cx(172, 98, 124, 50, "Busca antes", VE, "nos documentos") + L("M66 154V196", "duv") + L("M234 154V196", "azul") + cx(4, 202, 124, 50, "Pode inventar", CO, "alucinação") + cx(172, 202, 124, 50, "Mostra a fonte", VE, "dá para conferir") + M(234, 280, "nome: RAG", "azul"))),
+  P("Buscar antes <b>reduz</b> o erro, mas não acaba com ele. A fonte também precisa ser conferida."), bt("Agora eu tento")),
+ real("ia", "100 e-mails, 5 são golpe. O modelo diz “normal” para todos.", Q(S(158, T(150, 18, "o que o modelo disse") + T(106, 40, "golpe", "middle", "font-weight:400") + T(222, 40, "normal", "middle", "font-weight:400") + T(46, 76, "golpe", "end", "font-weight:400") + T(52, 126, "normal", "end", "font-weight:400") + [[58, 50, "0", VE], [168, 50, "5", CO], [58, 102, "0", CO], [168, 102, "95", VE]].map(([x, y, n, k]) => `<rect x="${x}" y="${y}" width="104" height="46" rx="9" fill="${k}"/>` + T(x + 52, y + 30, n, "middle", "font-size:20px")).join("") + c(220, 73, 24, "none", 'stroke="#c2371a" stroke-width="3.5"') + M(284, 80, "!"))), "A acurácia é 95%, mas ele não achou nenhum golpe. Por isso ela não substitui as outras medidas.")],
+
+["ciencia-dados", "Banco de dados e SQL", "O jeito: tabelas de verdade que se ligam, e o caminho que o dado percorre.",
+ abre("O que é um banco de dados?","É um lugar que guarda informação em tabelas organizadas.","Para achar, juntar e proteger a informação sem bagunça.","O que é uma tabela: linhas e colunas.","Ver duas tabelas"),
+ t("Duas tabelas viram uma", "As linhas que combinam se ligam.", "Quem comprou o quê?",
+  Q(S(250, T(62, 16, "clientes") + T(236, 16, "pedidos") + [["1", "Ana"], ["2", "Beto"], ["3", "Caio"]].map(([a, b], i) => `<rect x="4" y="${26 + i * 38}" width="116" height="32" rx="7" fill="${i === 1 ? "#eef2fb" : LI}"/>` + T(22, 47 + i * 38, a) + T(76, 47 + i * 38, b)).join("") + [["1", "livro"], ["3", "mesa"]].map(([a, b], i) => `<rect x="180" y="${26 + i * 76}" width="116" height="32" rx="7" fill="${LI}"/>` + T(198, 47 + i * 76, a) + T(252, 47 + i * 76, b)).join("") + L("M124 42H174") + L("M124 118H174") + M(154, 86, "sem par", "", "start").replace('x="154"', 'x="126"') + L("M150 144V172") + `<rect x="50" y="178" width="200" height="70" rx="10" fill="${AM}"/>` + T(150, 206, "Ana · livro") + T(150, 232, "Caio · mesa"))),
+  cod(["clientes <i>JOIN</i> pedidos"], ["<i>ON</i> id = id_cliente"]), P("O <b>JOIN</b> só guarda quem tem par."), bt("Entendi")),
+ t("O caminho do dado", "Da bagunça ao painel, em linha.", "De onde vem o gráfico?",
+  Q(S(330, [["Sistemas", "cada um de um jeito", CO], ["ETL", "extrai, limpa e carrega", LI], ["Data warehouse", "guarda o histórico organizado", AM], ["Painel", "mostra para quem decide", VE]].map(([a, b, k], i) => cx(30, 2 + i * 84, 240, 52, a, k, b) + (i < 3 ? L(`M150 ${60 + i * 84}V${80 + i * 84}`) : "")).join("") + M(150, 326, "lavar antes de guardar"))),
+  P("<b>Data mart</b> é um pedaço do warehouse, só de uma área."), bt("Entendi")),
+ real("dados", "Uma chave, uma linha.", Q(S(154, `<rect x="4" y="54" width="86" height="42" rx="10" fill="${AM}"/>` + T(47, 80, "chave 2") + [["1", "Ana"], ["2", "Beto"], ["3", "Caio"]].map(([a, b], i) => `<rect x="150" y="${10 + i * 46}" width="146" height="38" rx="8" fill="${i === 1 ? VE : "#eef2fb"}"/>` + T(172, 34 + i * 46, a) + T(236, 34 + i * 46, b)).join("") + L("M94 75H144"))), "A chave primária aponta para uma linha só. Tupla é o nome técnico de linha.")],
+
+["discursiva", "Prova escrita", "O jeito: blocos coloridos. Cada cor tem uma função no texto.",
+ abre("O que é a prova escrita?","É responder a um pedido com um texto seu, organizado.","Para mostrar que você sabe explicar, e não só marcar certo ou errado.","As palavras de ligação, que você viu em Português.","Ver um pedido"),
+ t("O que estão pedindo?", "O comando vira partes, e cada parte vira um parágrafo.", "Antes de escrever, separe",
+  Q(`<div class="lei" style="line-height:1.9;font-size:17px">Explique <span class="n">o que é dado sensível</span>, cite <span class="c">dois exemplos</span> e indique <span class="a">um cuidado no uso</span>.</div>`), Q(S(196, [["parágrafo 1: o que é", AM], ["parágrafo 2: exemplos", VE], ["parágrafo 3: cuidado", LI]].map(([a, k], i) => cx(40, 2 + i * 68, 220, 44, a, k) + (i < 2 ? L(`M150 ${49 + i * 68}V${67 + i * 68}`) : "")).join(""))), `<p class="mao">3 pedidos, 3 partes</p>`, bt("Entendi")),
+ t("Um parágrafo por dentro", "Texto pronto pintado, como o professor faz.", "Quatro cores, quatro funções",
+  `<div class="bl n"><b>ideia</b>O dado sensível exige proteção maior.</div><div class="bl c"><b>porquê</b>Isso ocorre porque seu uso indevido pode gerar discriminação.</div><div class="bl a"><b>exemplo</b>Um plano de saúde, por exemplo, poderia recusar alguém por uma doença.</div><div class="bl v"><b>fecho</b>Portanto, a lei limita os casos em que ele pode ser usado.</div>`, P("As palavras de ligação são as que você aprende em Português: <b>porque</b>, <b>portanto</b>."), bt("Agora eu monto")),
+ t("Monte o parágrafo", "Blocos fora de ordem. O primeiro já vem ligado; o resto é com você.", "Qual vem primeiro?",
+  Q(S(310, [["Portanto, precisa...", CO], ["A ANPD fiscaliza...", AM], ["Por exemplo, ela...", LI], ["Isso ocorre porque...", VE]].map(([a, k], i) => `<rect x="4" y="${26 + i * 72}" width="166" height="48" rx="11" fill="${k}"/>` + T(87, 55 + i * 72, a)).join("") + ["ideia", "porquê", "exemplo", "fecho"].map((a, i) => `<rect x="222" y="${26 + i * 72}" width="74" height="48" rx="11" fill="none" stroke="#535a80" stroke-width="2" stroke-dasharray="5 5"/>` + T(259, 55 + i * 72, a)).join("") + L("M174 122C194 116 200 70 216 54") + M(194, 16, "este começa"))),
+  P("<b>Pulo do gato:</b> “portanto” e “por exemplo” nunca abrem o texto. Eles dependem do que veio antes."), bt("Conferir"))],
+];
+document.getElementById("ind").innerHTML = SEC.map(([id, n]) => `<li><a href="#${id}">${n}</a></li>`).join("");
+document.getElementById("p").innerHTML = SEC.map(([id, n, d, ...x]) => sec(n, d, ...x.map((h, i) => h.replaceAll("777", Math.round(100 * (i + 1) / (x.length + 1))))).replace("<h2>", `<h2 id="${id}">`)).join("")
+ + sec("No computador", "O mesmo jeito em tela larga: o código de um lado, a memória do outro.",
+  f(++N, "Python no computador", "A linha acesa anda, e a tabela enche junto.", topo(40, "") + `<div class="duas"><div class="col">${tit("Quanto vale total no fim?")}${cod(["total = 0", "of"], ["<i>for</i> n <i>in</i> [2, 4, 6]:", "of"], ["    total = total + n", "on"], ["<i>print</i>(total)", "of"])}<p class="mao">a linha de dentro roda 3 vezes</p></div><div class="col">${fala("<b>Memória, volta 2</b>")}${tab(["volta", "n", "conta", "total"], ["", 1, 2, "0 + 2", "<b>2</b>"], ["on", 2, 4, "2 + 4", "<b>6</b>"], ["no", 3, 6, "?", "?"])}${fala("Era 2. Soma 4. Agora é 6.")}${bt("Próxima volta")}</div></div>`, "pc"));
+document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${PONTA}</svg>`);
+</script>
+</body>
+</html>

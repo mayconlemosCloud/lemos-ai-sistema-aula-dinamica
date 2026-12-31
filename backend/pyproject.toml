@@ -1,6 +1,6 @@
 # O que o back usa, com a versão exata em que foi testado. Instalar: py -3.12 -m pip install ".[test]"
 [project]
-name = "estudo-anpd"
+name = "aula-dinamica-backend"
 version = "2.0.0"
 description = "Sistema de estudo para o concurso da ANPD, cargo de TI: o servidor"
 requires-python = ">=3.12"

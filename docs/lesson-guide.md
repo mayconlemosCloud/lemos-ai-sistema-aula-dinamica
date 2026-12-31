@@ -84,7 +84,7 @@ Se nenhum molde servir, a cena pode ser desenhada à mão: `{ fala, desenho, mov
 
 ## Conferir antes de entregar
 
-Na pasta `estudo-anpd`:
+Na pasta `frontend`:
 
 1. `npm run check-content -- <matéria> --historias` — limites e ligações. Tem de dar ✓.
 2. `npm run lesson-photos -- aula1 aula2` (na pasta `frontend`) — até 2 aulas por comando; pode rodar 2 comandos ao mesmo tempo, não mais. Tem de dar ✓.

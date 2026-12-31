@@ -29,7 +29,7 @@ export default function AppLayout() {
     <>
       <div className="barra-topo">
         <header>
-          <b>Estudo ANPD · TI</b>
+          <b>Aula Dinâmica</b>
           <span>{today()}</span>
         </header>
         <nav aria-label="Telas">

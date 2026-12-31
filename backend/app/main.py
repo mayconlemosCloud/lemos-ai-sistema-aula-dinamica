@@ -19,7 +19,7 @@ async def lifespan(app):
 
 
 def create_app(dist=None):
-    app = FastAPI(title="Estudo ANPD", lifespan=lifespan)
+    app = FastAPI(title="Aula Dinâmica", lifespan=lifespan)
     security.protect(app)
     errors.register(app)
     for module in (system, progress, plan, tutor, training, record):
